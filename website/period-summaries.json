@@ -441,6 +441,28 @@
         "outputTokens": 5785,
         "costUsd": 0.007317
       }
+    },
+    "2026-12-08": {
+      "headline": "Windows Server 2025 hotpatch guidance flags manually enabled SMI-S deployments",
+      "overview": "A December 8 Message Center notice calls for action when the optional SMI-S feature was manually enabled on Windows Server 2025 hotpatch-enrolled devices. SMI-S is off by default; devices without it can continue deploying the December 2026 hotpatch update, KB5134633, through existing processes without a restart.",
+      "adminImpact": "Check whether SMI-S was manually enabled before deploying KB5134633. If it was not enabled, administrators can use their existing hotpatch deployment process with no restart. The supplied notice does not specify the required remediation for manually enabled SMI-S.",
+      "keyChanges": [
+        {
+          "title": "SMI-S-enabled servers require special handling for KB5134633",
+          "detail": "The December 2026 Windows Server 2025 hotpatch update requires action when the optional SMI-S feature was manually enabled. SMI-S is off by default, and most hotpatch-enrolled devices do not need action.",
+          "product": "Windows Server 2025 hotpatch",
+          "sourceId": "MC1584388"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-09T15:11:08.350Z",
+      "usage": {
+        "inputTokens": 1057,
+        "outputTokens": 756,
+        "costUsd": 0.001119
+      }
     }
   },
   "weeks": {
@@ -631,6 +653,28 @@
         "outputTokens": 6446,
         "costUsd": 0.00807
       }
+    },
+    "2026-12-07": {
+      "headline": "Windows Server 2025 hotpatch requires action for manually enabled SMI-S",
+      "overview": "Microsoft issued a targeted action notice for the December 2026 Windows Server 2025 hotpatch update, KB5134633. The optional SMI-S feature is off by default: most hotpatch-enrolled devices need no action, while systems where administrators manually enabled SMI-S require action before proceeding. Devices without SMI-S enabled can continue deployment through the existing process without a restart.",
+      "adminImpact": "Administrators should determine whether SMI-S was manually enabled on affected Windows Server 2025 devices. If it was not enabled, Microsoft says to deploy KB5134633 through the existing process without restarting; the supplied notice does not specify the required action for systems with SMI-S enabled.",
+      "keyChanges": [
+        {
+          "title": "SMI-S changes the action required for Windows Server 2025 hotpatching",
+          "detail": "For the December 2026 hotpatch update KB5134633, Microsoft says action is required when the optional SMI-S feature was manually enabled. SMI-S is off by default, and devices without it enabled can continue deployment without a restart.",
+          "product": "Windows Server 2025",
+          "sourceId": "MC1584388"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-09T15:11:08.350Z",
+      "usage": {
+        "inputTokens": 854,
+        "outputTokens": 780,
+        "costUsd": 0.001107
+      }
     }
   },
   "months": {
@@ -681,54 +725,54 @@
       }
     },
     "2026-12": {
-      "headline": "Virtualization Mode guidance expands as Hotpatch Azure Edition value changes",
-      "overview": "December’s strongest administrator-facing material is a set of Windows Admin Center Virtualization Mode guides covering certificate roles and expiry alerts, encrypted management-database recovery, RBAC, storage onboarding, and multi-machine Azure Arc onboarding. Separately, the Enable Hotpatch Azure Edition page changes its documented Value from 0x1000 to 0x2000, while a new Local AI article documents a Qwen3-Coder 30B deployment using vLLM, WSL 2, Ubuntu 24.04, and one NVIDIA RTX PRO 6000 GPU.",
-      "adminImpact": "Administrators planning Virtualization Mode deployments now have procedures and prerequisites for access control, certificate lifecycle management, database recovery, and storage onboarding. Pay particular attention to domain-joined gateways and Active Directory permissions for RBAC, certificates and UNC-share permissions for backup, and separate workflows for Windows and non-Windows storage. Administrators following the Hotpatch Azure Edition procedure should review the documented value change; the supplied update does not specify any further required action.",
+      "headline": "Windows Server 2025 hotpatch flags manually enabled SMI-S for action",
+      "overview": "December brought one targeted Windows Server 2025 servicing warning and a substantial set of Windows Admin Center Virtualization Mode guidance. Microsoft says KB5134633 can continue through the existing process without a restart where optional SMI-S was not manually enabled; the supplied notice does not state the required step for SMI-S-enabled systems. New Windows Admin Center material covers management-database recovery, RBAC, and storage onboarding, while the Enable Hotpatch Azure Edition page now records 0x2000 rather than 0x1000.",
+      "adminImpact": "Check SMI-S state on Windows Server 2025 hotpatch-enrolled devices before deploying KB5134633. Systems without manually enabled SMI-S can continue through the existing process without a restart; the notice provides no further procedure for systems where SMI-S was enabled. For Windows Admin Center Virtualization Mode deployments, the new guidance supplies planning requirements for recovery, domain-based access, and storage onboarding, including separate workflows for Windows and non-Windows storage and no support for standalone Windows file servers. Administrators following the Enable Hotpatch Azure Edition guidance should review the updated documented value.",
       "keyChanges": [
         {
-          "title": "Hotpatch Azure Edition guidance changes Value from 0x1000 to 0x2000",
-          "detail": "The Enable Hotpatch Azure Edition page changes its documented Value from 0x1000 to 0x2000, updates its date, and replaces ontology references. Administrators following the procedure should review the updated value.",
+          "title": "SMI-S state now determines Windows Server 2025 hotpatch handling",
+          "detail": "The December 2026 hotpatch update, KB5134633, requires action when administrators manually enabled the optional SMI-S feature. SMI-S is off by default; devices without it can use the existing deployment process without a restart.",
           "product": "Windows Server",
-          "sourceId": "doc-2026-12-04-enable-hotpatch-azure-edition-07"
+          "sourceId": "MC1584388"
         },
         {
-          "title": "Virtualization Mode backup guidance defines encrypted database recovery",
-          "detail": "The new Windows Admin Center procedure covers creating, validating, restoring, and monitoring recovery of the encrypted Virtualization Mode management database. Prerequisites include required roles, encryption passwords, compatible gateways, certificates, and UNC-share permissions; the guidance applies to recovery after data loss or a gateway rebuild.",
+          "title": "Windows Admin Center documents encrypted Virtualization Mode database recovery",
+          "detail": "The new article provides procedures to create, validate, restore, and monitor recovery of the encrypted Virtualization Mode management database. Prerequisites include roles, encryption passwords, compatible gateways, certificates, and UNC-share permissions.",
           "product": "Management",
           "sourceId": "doc-2026-12-04-windows-admin-center-virtualization-mode-backup-04"
         },
         {
-          "title": "RBAC guidance requires domain-joined gateways and Active Directory assignments",
-          "detail": "The article documents gateway Windows authentication, Virtualization Mode role assignments, gateway trust, and permissions on managed hosts. Role assignment requires a domain-joined gateway and uses Active Directory users and groups, with access spanning gateways, resource groups, clusters, hosts, and VMs.",
+          "title": "Virtualization Mode RBAC guidance requires domain-joined gateways",
+          "detail": "The new guidance covers gateway Windows authentication, Virtualization Mode role assignments, gateway trust, and permissions on managed hosts. It specifies that role assignment requires a domain-joined gateway and uses Active Directory users and groups.",
           "product": "Management",
           "sourceId": "doc-2026-12-04-windows-admin-center-virtualization-mode-rbac-06"
         },
         {
-          "title": "Certificate guidance covers gateway, agent, AD CS, and expiry management",
-          "detail": "The new Windows Admin Center article distinguishes gateway-serving and agent-client certificate roles, describes gateway certificate requirements, documents AD CS-based agent certificate management, and adds expiry alerts. The procedures help administrators maintain trusted certificates and reduce connection failures caused by expired agent certificates.",
-          "product": "Management",
-          "sourceId": "doc-2026-12-04-certificate-management-for-windows-admin-center-05"
-        },
-        {
           "title": "Storage onboarding guidance separates Windows and non-Windows workflows",
-          "detail": "The article explains how to onboard Windows Server storage clusters and non-Windows NAS or SAN systems in Virtualization Mode, including validation, networking, prerequisites, and Scale-Out File Server configuration. Standalone Windows file servers are unsupported, and Windows and non-Windows storage must use separate workflows.",
+          "detail": "The new article covers onboarding Windows Server storage clusters and non-Windows NAS or SAN systems in Virtualization Mode, including validation, networking, and Scale-Out File Server configuration. Standalone Windows file servers are unsupported, and Windows and non-Windows storage must be added through separate workflows.",
           "product": "Management",
           "sourceId": "doc-2026-12-04-add-storage-resources-to-windows-admin-center-02"
+        },
+        {
+          "title": "Enable Hotpatch Azure Edition now documents Value 0x2000",
+          "detail": "The updated page changes the documented Value from 0x1000 to 0x2000 and also updates its date and ontology references. The supplied change record does not specify an additional administrator action.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-04-enable-hotpatch-azure-edition-07"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-04T22:05:44.952Z",
+      "generatedAt": "2026-12-09T15:11:08.350Z",
       "usage": {
-        "inputTokens": 1938,
-        "outputTokens": 3430,
-        "costUsd": 0.004504
+        "inputTokens": 2245,
+        "outputTokens": 4102,
+        "costUsd": 0.005371
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-04T22:05:44.952Z",
+  "generatedAt": "2026-12-09T15:11:08.350Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -805,18 +849,24 @@
       "outputTokens": 15661,
       "requests": 3,
       "costUsd": 0.019891
+    },
+    "2026-12-09": {
+      "inputTokens": 4156,
+      "outputTokens": 5638,
+      "requests": 3,
+      "costUsd": 0.007597
     }
   },
   "lastRun": {
-    "inputTokens": 5491,
-    "outputTokens": 15661,
+    "inputTokens": 4156,
+    "outputTokens": 5638,
     "requests": 3,
-    "costUsd": 0.019891
+    "costUsd": 0.007597
   },
   "totalUsage": {
-    "inputTokens": 140351,
-    "outputTokens": 154768,
-    "requests": 42,
-    "costUsd": 0.213791
+    "inputTokens": 144507,
+    "outputTokens": 160406,
+    "requests": 45,
+    "costUsd": 0.221388
   }
 }
