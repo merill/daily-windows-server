@@ -463,6 +463,28 @@
         "outputTokens": 756,
         "costUsd": 0.001119
       }
+    },
+    "2026-12-09": {
+      "headline": "Windows Server 2025 gets OOB hotpatch for missed CVE-2026-122215 security fix",
+      "overview": "Microsoft released an out-of-band hotpatch update for Windows Server 2025 after a limited issue prevented the December 2026 security fix for CVE-2026-122215 from applying to some hotpatch-enabled devices. The affected devices had installed the October 2026 out-of-band update KB5134137.",
+      "adminImpact": "Administrators should identify hotpatch-enabled Windows Server 2025 devices running KB5134137 and account for the OOB update when validating that the December CVE-2026-122215 fix has applied.",
+      "keyChanges": [
+        {
+          "title": "OOB hotpatch addresses missed December security fix",
+          "detail": "The release targets the issue that blocked the CVE-2026-122215 security fix from applying to a limited number of hotpatch-enabled Windows Server 2025 devices that installed KB5134137, the October 2026 OOB update.",
+          "product": "Windows Server 2025",
+          "sourceId": "MC1585009"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-10T08:56:25.852Z",
+      "usage": {
+        "inputTokens": 1063,
+        "outputTokens": 750,
+        "costUsd": 0.001113
+      }
     }
   },
   "weeks": {
@@ -655,25 +677,31 @@
       }
     },
     "2026-12-07": {
-      "headline": "Windows Server 2025 hotpatch requires action for manually enabled SMI-S",
-      "overview": "Microsoft issued a targeted action notice for the December 2026 Windows Server 2025 hotpatch update, KB5134633. The optional SMI-S feature is off by default: most hotpatch-enrolled devices need no action, while systems where administrators manually enabled SMI-S require action before proceeding. Devices without SMI-S enabled can continue deployment through the existing process without a restart.",
-      "adminImpact": "Administrators should determine whether SMI-S was manually enabled on affected Windows Server 2025 devices. If it was not enabled, Microsoft says to deploy KB5134633 through the existing process without restarting; the supplied notice does not specify the required action for systems with SMI-S enabled.",
+      "headline": "Windows Server 2025 hotpatch repairs missed CVE protection, adds SMI-S caveat",
+      "overview": "Microsoft released an out-of-band hotpatch for Windows Server 2025 after an issue prevented the December security fix for CVE-2026-122215 from applying on some hotpatch-enabled devices that had installed October’s OOB update, KB5134137. A separate Message Center notice limits required action around December’s KB5134633 to administrators who manually enabled the optional SMI-S feature.",
+      "adminImpact": "Check whether Windows Server 2025 hotpatch-enabled devices installed KB5134137 and fall within the affected group addressed by the OOB release. For KB5134633, devices without manually enabled SMI-S can continue using the existing deployment process without a restart; SMI-S-enabled devices require the separately flagged action.",
       "keyChanges": [
         {
-          "title": "SMI-S changes the action required for Windows Server 2025 hotpatching",
-          "detail": "For the December 2026 hotpatch update KB5134633, Microsoft says action is required when the optional SMI-S feature was manually enabled. SMI-S is off by default, and devices without it enabled can continue deployment without a restart.",
-          "product": "Windows Server 2025",
+          "title": "OOB hotpatch addresses missed CVE-2026-122215 protection",
+          "detail": "Microsoft released an out-of-band hotpatch for Windows Server 2025 after the December 2026 security fix for CVE-2026-122215 failed to apply on a limited number of hotpatch-enabled devices that had installed the October 2026 OOB update, KB5134137.",
+          "product": "Windows Server 2025 hotpatch",
+          "sourceId": "MC1585009"
+        },
+        {
+          "title": "Manual SMI-S enablement creates an exception for KB5134633",
+          "detail": "The December 2026 hotpatch update, KB5134633, requires action when administrators manually enabled the optional SMI-S feature, which is off by default. Most hotpatch-enrolled devices do not need action and can deploy KB5134633 through the existing process without a restart.",
+          "product": "Windows Server 2025 hotpatch",
           "sourceId": "MC1584388"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-09T15:11:08.350Z",
+      "generatedAt": "2026-12-10T08:56:25.852Z",
       "usage": {
-        "inputTokens": 854,
-        "outputTokens": 780,
-        "costUsd": 0.001107
+        "inputTokens": 1004,
+        "outputTokens": 898,
+        "costUsd": 0.001278
       }
     }
   },
@@ -725,37 +753,37 @@
       }
     },
     "2026-12": {
-      "headline": "Windows Server 2025 hotpatch flags manually enabled SMI-S for action",
-      "overview": "December brought one targeted Windows Server 2025 servicing warning and a substantial set of Windows Admin Center Virtualization Mode guidance. Microsoft says KB5134633 can continue through the existing process without a restart where optional SMI-S was not manually enabled; the supplied notice does not state the required step for SMI-S-enabled systems. New Windows Admin Center material covers management-database recovery, RBAC, and storage onboarding, while the Enable Hotpatch Azure Edition page now records 0x2000 rather than 0x1000.",
-      "adminImpact": "Check SMI-S state on Windows Server 2025 hotpatch-enrolled devices before deploying KB5134633. Systems without manually enabled SMI-S can continue through the existing process without a restart; the notice provides no further procedure for systems where SMI-S was enabled. For Windows Admin Center Virtualization Mode deployments, the new guidance supplies planning requirements for recovery, domain-based access, and storage onboarding, including separate workflows for Windows and non-Windows storage and no support for standalone Windows file servers. Administrators following the Enable Hotpatch Azure Edition guidance should review the updated documented value.",
+      "headline": "Windows Server 2025 hotpatch fixes missed December CVE protection after October OOB update",
+      "overview": "The period’s main operational issue was a Windows Server 2025 hotpatch failure affecting some devices that installed October’s out-of-band update. Microsoft also flagged manually enabled SMI-S as the exception requiring special handling for the December hotpatch. New Windows Admin Center Virtualization Mode guidance covers encrypted database recovery and RBAC, while the Azure Edition hotpatch procedure now documents a different Value.",
+      "adminImpact": "Identify hotpatch-enabled Windows Server 2025 devices that installed October 2026 OOB update KB5134137 and evaluate them for the corrective OOB release. Devices without manually enabled SMI-S can continue deploying December KB5134633 through the existing process without a restart; environments that manually enabled SMI-S require the separately flagged action. Use the new Windows Admin Center guidance when implementing the covered recovery and access workflows, and review the updated Azure Edition hotpatch value.",
       "keyChanges": [
         {
-          "title": "SMI-S state now determines Windows Server 2025 hotpatch handling",
-          "detail": "The December 2026 hotpatch update, KB5134633, requires action when administrators manually enabled the optional SMI-S feature. SMI-S is off by default; devices without it can use the existing deployment process without a restart.",
+          "title": "OOB hotpatch addresses failed CVE application on affected devices",
+          "detail": "On a limited number of hotpatch-enabled Windows Server 2025 devices that installed October 2026 OOB update KB5134137, the December security fix for CVE-2026-122215 did not apply. Microsoft released an OOB hotpatch to address the issue.",
+          "product": "Windows Server",
+          "sourceId": "MC1585009"
+        },
+        {
+          "title": "Manually enabled SMI-S is the exception for December hotpatch deployment",
+          "detail": "SMI-S is optional and off by default. Devices where it has not been enabled can receive December 2026 hotpatch KB5134633 through the existing process without a restart; the notice flags devices with manually enabled SMI-S for additional action.",
           "product": "Windows Server",
           "sourceId": "MC1584388"
         },
         {
           "title": "Windows Admin Center documents encrypted Virtualization Mode database recovery",
-          "detail": "The new article provides procedures to create, validate, restore, and monitor recovery of the encrypted Virtualization Mode management database. Prerequisites include roles, encryption passwords, compatible gateways, certificates, and UNC-share permissions.",
+          "detail": "The new guidance covers creating, validating, restoring, and monitoring recovery of the encrypted Virtualization Mode management database. Prerequisites include required roles, encryption passwords, compatible gateways, certificates, and UNC-share permissions.",
           "product": "Management",
           "sourceId": "doc-2026-12-04-windows-admin-center-virtualization-mode-backup-04"
         },
         {
-          "title": "Virtualization Mode RBAC guidance requires domain-joined gateways",
-          "detail": "The new guidance covers gateway Windows authentication, Virtualization Mode role assignments, gateway trust, and permissions on managed hosts. It specifies that role assignment requires a domain-joined gateway and uses Active Directory users and groups.",
+          "title": "Virtualization Mode RBAC requires a domain-joined gateway and Active Directory",
+          "detail": "The guidance defines gateway Windows authentication, Virtualization Mode role assignments, gateway trust, and permissions on managed hosts. Role assignment requires a domain-joined gateway and uses Active Directory users and groups.",
           "product": "Management",
           "sourceId": "doc-2026-12-04-windows-admin-center-virtualization-mode-rbac-06"
         },
         {
-          "title": "Storage onboarding guidance separates Windows and non-Windows workflows",
-          "detail": "The new article covers onboarding Windows Server storage clusters and non-Windows NAS or SAN systems in Virtualization Mode, including validation, networking, and Scale-Out File Server configuration. Standalone Windows file servers are unsupported, and Windows and non-Windows storage must be added through separate workflows.",
-          "product": "Management",
-          "sourceId": "doc-2026-12-04-add-storage-resources-to-windows-admin-center-02"
-        },
-        {
-          "title": "Enable Hotpatch Azure Edition now documents Value 0x2000",
-          "detail": "The updated page changes the documented Value from 0x1000 to 0x2000 and also updates its date and ontology references. The supplied change record does not specify an additional administrator action.",
+          "title": "Azure Edition hotpatch guidance changes the documented Value to 0x2000",
+          "detail": "The Enable Hotpatch Azure Edition page changes its documented Value from 0x1000 to 0x2000, updates the date, and replaces ontology references. Administrators following the procedure should review the updated value.",
           "product": "Windows Server",
           "sourceId": "doc-2026-12-04-enable-hotpatch-azure-edition-07"
         }
@@ -763,16 +791,16 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-09T15:11:08.350Z",
+      "generatedAt": "2026-12-10T08:56:25.852Z",
       "usage": {
-        "inputTokens": 2245,
-        "outputTokens": 4102,
-        "costUsd": 0.005371
+        "inputTokens": 2407,
+        "outputTokens": 4788,
+        "costUsd": 0.006227
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-09T15:11:08.350Z",
+  "generatedAt": "2026-12-10T08:56:25.852Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -855,18 +883,24 @@
       "outputTokens": 5638,
       "requests": 3,
       "costUsd": 0.007597
+    },
+    "2026-12-10": {
+      "inputTokens": 4474,
+      "outputTokens": 6436,
+      "requests": 3,
+      "costUsd": 0.008618
     }
   },
   "lastRun": {
-    "inputTokens": 4156,
-    "outputTokens": 5638,
+    "inputTokens": 4474,
+    "outputTokens": 6436,
     "requests": 3,
-    "costUsd": 0.007597
+    "costUsd": 0.008618
   },
   "totalUsage": {
-    "inputTokens": 144507,
-    "outputTokens": 160406,
-    "requests": 45,
-    "costUsd": 0.221388
+    "inputTokens": 148981,
+    "outputTokens": 166842,
+    "requests": 48,
+    "costUsd": 0.230006
   }
 }
