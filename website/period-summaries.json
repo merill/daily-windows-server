@@ -509,31 +509,49 @@
       }
     },
     "2026-12-16": {
-      "headline": "Certification Authority restore example gains nonbreaking spacing in metadata cleanup",
-      "overview": "The period was dominated by mechanical Microsoft Learn maintenance: all 2,585 recorded items were updates, with no new or removed entries and no Message Center items. The supplied diffs primarily normalize page metadata, including schemas, page types, platform IDs, timestamps, feedback links, and title formatting. The clearest procedure-level edit is in the AD CS migration article, where the separator before the quoted database-backup path changes from a regular space to a nonbreaking space.",
-      "adminImpact": "Operational impact is concentrated in documentation consumers rather than server configuration. Administrators should review the AD CS migration step before copying it into scripts because the separator in the rendered certutil command changed character type. Systems that parse Learn front matter or headings should accommodate normalized schema and page-type fields, timestamps without fractional seconds, added feedback URLs, and removed “| Microsoft Learn” title suffixes.",
+      "headline": "Windows Admin Center 2611 brings Virtualization Mode and a combined installer",
+      "overview": "Windows Admin Center’s release history now identifies version 2611 as the latest release, with Virtualization Mode, redesigned Azure registration, a combined installer with mode selection, security improvements, and bug fixes. The same period tightened installation prerequisites and several administrator procedures: Windows Server 2022 installations now require version 20348.4294 or later, while Windows Server 2025 Standard or Datacenter is also listed. Most other updates were metadata, formatting, screenshots, or example-value changes.",
+      "adminImpact": "Administrators evaluating Windows Admin Center should review the 2611 capabilities and verify target servers against the revised platform requirements. AD FS administrators should use dedicated, least-privilege accounts for Microsoft Entra MFA configuration and remove or deactivate that access afterward. Updated PowerShell examples increasingly require interactive credential entry rather than embedded secrets.",
       "keyChanges": [
         {
-          "title": "Windows Server page front matter receives a standardized schema",
-          "detail": "The representative Windows Server change replaces `layout: Conceptual` and `item_type: Content` with explicit `schema: Conceptual` and `page_type: conceptual`, adds locale and platform metadata, changes `ms.date` from fractional-second ISO format to `...Z`, adds a GitHub feedback URL, and removes the `| Microsoft Learn` suffix from the heading.",
-          "product": "Windows Server",
-          "sourceId": "doc-2026-12-16-features-removed-or-no-longer-developed-in-windows-server-1039"
+          "title": "Windows Admin Center release history now lists version 2611",
+          "detail": "The release history identifies version 2611 as the latest release and documents Virtualization Mode, redesigned Azure registration, a combined installer with mode selection, security improvements, and bug fixes.",
+          "product": "Management",
+          "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
         },
         {
-          "title": "AD CS migration command changes its separator character",
-          "detail": "Step 4 changes `certutil.exe -f -restoredb \"CA Database Backup Directory\"` to `certutil.exe -f -restoredb \"CA Database Backup Directory\"`. The command, switches, and backup-directory placeholder remain the same while the ordinary space before the quoted path becomes a nonbreaking space.",
-          "product": "AD CS",
-          "sourceId": "doc-2026-12-16-migrate-a-certification-authority-in-windows-server-1078"
+          "title": "Windows Admin Center installation requirements now specify supported server builds",
+          "detail": "The installation guidance now lists Windows Server 2022 version 20348.4294 or later, and Windows Server 2025 Standard or Datacenter. Verify target servers meet one of these requirements before installation.",
+          "product": "Management",
+          "sourceId": "doc-2026-12-16-install-windows-admin-center-20"
+        },
+        {
+          "title": "AD FS MFA setup guidance adds dedicated-account and access-cleanup steps",
+          "detail": "The procedure now recommends dedicated administrative accounts, granting only the access required during configuration, then removing or deactivating that access afterward. The sample MFA email address was also replaced with a generic address.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-16-configure-ad-fs-and-microsoft-entra-multifactor-authentication-18"
+        },
+        {
+          "title": "Software Inventory Logging examples replace embedded secrets with secure prompts",
+          "detail": "Plaintext credential and certificate-password commands were replaced with Get-Credential and Read-Host -AsSecureString. Administrators copying the examples will enter network and certificate credentials interactively.",
+          "product": "Administration",
+          "sourceId": "doc-2026-12-16-software-inventory-logging-aggregator-01"
+        },
+        {
+          "title": "Windows activation troubleshooting adds Tokens.dat prerequisites and scope",
+          "detail": "The article now explains that generic activation failures may be addressed by rebuilding Tokens.dat and reinstalling the product key. It adds local-administrator access and the correct product key as prerequisites, and explicitly covers Windows 11 and later Windows Server versions.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-16-rebuild-the-windows-activation-tokens-dat-file-05"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T03:55:03.932Z",
+      "generatedAt": "2026-12-16T04:51:40.988Z",
       "usage": {
-        "inputTokens": 25923,
-        "outputTokens": 4308,
-        "costUsd": 0.010354
+        "inputTokens": 4890,
+        "outputTokens": 2173,
+        "costUsd": 0.003586
       }
     }
   },
@@ -761,37 +779,49 @@
       }
     },
     "2026-12-14": {
-      "headline": "Protected Accounts guidance updates Pass-the-Hash wording amid Windows Server metadata refresh",
-      "overview": "The week was dominated by documentation maintenance: all 2,585 recorded items were updates, with no new or removed entries. The supplied diffs mainly normalize Learn front matter—schema, page type, platform IDs, locale, date formatting, product metadata, and GitHub feedback URLs. The meaningful content exceptions were revised wording in the Protected Accounts guidance and a formatting-only change to an AD CS migration command.",
-      "adminImpact": "No deployment, policy, setting, prerequisite, or availability change is evidenced in the supplied diffs. Administrators who reference the Protected Accounts article should note its revised Pass-the-Hash terminology and named guidance link. The changed whitespace in the certification-authority restore command does not require a procedural change.",
+      "headline": "Windows Admin Center 2611 highlights virtualization mode and documented server prerequisites",
+      "overview": "Most updates this week were metadata, formatting, link, or example refreshes. The substantive changes covered Windows Admin Center 2611 capabilities, explicit installation baselines, safer PowerShell credential handling, tighter AD FS MFA setup guidance, and expanded Windows activation troubleshooting.",
+      "adminImpact": "Administrators assessing Windows Admin Center should review 2611's virtualization mode, Azure registration redesign, combined installer mode selection, security improvements, and bug fixes. Before installation, verify the target platform requirements; revised procedures also call for interactive credential entry, least-privilege AD FS setup, and explicit permissions and product-key checks during activation recovery.",
       "keyChanges": [
         {
-          "title": "Learn pages adopt normalized front matter and metadata",
-          "detail": "The representative Appendix D update replaces legacy front-matter patterns with `page_type: conceptual` and `schema: Conceptual`, adds `platformId` and `locale`, normalizes `ms.date` from seven fractional digits to a trailing `Z`, and adds a GitHub feedback URL. Similar structural edits recur throughout the supplied sample.",
-          "product": "Active Directory",
-          "sourceId": "doc-2026-12-16-appendix-d-securing-built-in-administrator-accounts-in-active-directory-1300"
+          "title": "Windows Admin Center 2611 records virtualization and installer changes",
+          "detail": "The release history now lists version 2611 as the latest release, including Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
+          "product": "Windows Admin Center",
+          "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
         },
         {
-          "title": "Protected Accounts guidance revises Pass-the-Hash terminology",
-          "detail": "The Security article changes “Pass-the-hash (PtH)” to “Pass-the-Hash (PtH),” replaces generic wording about previously published guidance with the named link “Mitigating Pass-the-Hash and Other Credential Theft,” and drops “new” from the sentence saying Windows Server 2012 R2 includes features to mitigate the attacks. The page also adds the `ai-usage: ai-assisted` metadata field.",
-          "product": "Security",
-          "sourceId": "doc-2026-12-16-how-to-configure-protected-accounts-2294"
+          "title": "Windows Admin Center installation guidance sets explicit server baselines",
+          "detail": "The installation page now lists Windows Server 2022 version 20348.4294 or later, and Windows Server 2025 Standard or Datacenter edition.",
+          "product": "Windows Admin Center",
+          "sourceId": "doc-2026-12-16-install-windows-admin-center-20"
         },
         {
-          "title": "AD CS migration example changes command spacing",
-          "detail": "The `certutil.exe -f -restoredb \"CA Database Backup Directory\"` example now uses a non-breaking space between `-restoredb` and the quoted directory argument. The command tokens and argument value remain unchanged.",
-          "product": "AD CS",
-          "sourceId": "doc-2026-12-16-migrate-a-certification-authority-in-windows-server-1078"
+          "title": "Software Inventory Logging replaces embedded secrets in PowerShell examples",
+          "detail": "Credential and certificate-password commands now use Get-Credential and Read-Host -AsSecureString instead of plaintext values; sample certificate thumbprints were also refreshed.",
+          "product": "Software Inventory Logging Aggregator",
+          "sourceId": "doc-2026-12-16-software-inventory-logging-aggregator-01"
+        },
+        {
+          "title": "AD FS MFA setup now calls for dedicated, least-privilege administration",
+          "detail": "The procedure now recommends dedicated administrative accounts, granting only required access during configuration, then removing or deactivating that access afterward. The sample MFA email address was also replaced with a generic address.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-16-configure-ad-fs-and-microsoft-entra-multifactor-authentication-18"
+        },
+        {
+          "title": "Activation recovery guidance adds permissions, key, and version scope",
+          "detail": "The article explains that generic activation failures may be resolved by rebuilding Tokens.dat and reinstalling the product key. It adds local administrator and correct-key prerequisites and explicitly lists Windows 11 and later Windows Server versions.",
+          "product": "Windows Server activation",
+          "sourceId": "doc-2026-12-16-rebuild-the-windows-activation-tokens-dat-file-05"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T03:55:03.932Z",
+      "generatedAt": "2026-12-16T04:51:40.988Z",
       "usage": {
-        "inputTokens": 47160,
-        "outputTokens": 3101,
-        "costUsd": 0.013153
+        "inputTokens": 4679,
+        "outputTokens": 4126,
+        "costUsd": 0.005887
       }
     }
   },
@@ -843,48 +873,54 @@
       }
     },
     "2026-12": {
-      "headline": "Windows Server 2025 gets targeted OOB hotpatch as Server 2016 support ends",
-      "overview": "December’s administrator-facing story was Windows Server servicing: Microsoft issued a targeted out-of-band hotpatch for Windows Server 2025, separately flagged manually enabled SMI-S as an exception to the normal December hotpatch path, and set January 13, 2027, as the end of extended support for Windows Server 2016. The documentation workload was largely maintenance-oriented; supplied diffs mainly normalize Learn front matter, including schema, page type, locale, platform ID, feedback URLs, and date formatting.",
-      "adminImpact": "Review Windows Server 2025 hotpatch-enrolled devices that installed KB5134137, then separate systems with manually enabled SMI-S from the default December hotpatch process. For Windows Server 2016, use January 13, 2027—and the January 2027 security update—as the support-planning cutoff. Documentation consumers should account for the updated page metadata when maintaining internal references and runbooks.",
+      "headline": "Windows Server 2025 hotpatch fix arrives as Server 2016 support cutoff nears",
+      "overview": "December’s highest-impact developments were a targeted Windows Server 2025 servicing correction and a looming Windows Server 2016 lifecycle cutoff. Microsoft released an out-of-band hotpatch for devices that installed October’s KB5134137 but failed to receive the December security fix for CVE-2026-122215. All Windows Server 2016 editions reach the end of extended support on January 13, 2027, with that month’s security update the last one provided. Windows Admin Center 2611 and a revised Hotpatch Azure Edition value were the main documentation-led management items; much of the remaining activity involved metadata, formatting, links, or example maintenance.",
+      "adminImpact": "Identify Windows Server 2025 hotpatch-enabled devices that installed KB5134137 and assess the out-of-band remediation. Devices without manually enabled optional SMI-S can continue deploying KB5134633 through the existing process without a restart; systems with SMI-S manually enabled require the handling described in Microsoft’s notice. Treat January 13, 2027, as the Windows Server 2016 support deadline. When following the Enable Hotpatch Azure Edition procedure, verify the updated documented value of 0x2000, and review Windows Admin Center 2611’s virtualization, Azure registration, and installer-mode changes before adoption.",
       "keyChanges": [
         {
-          "title": "OOB hotpatch addresses a missed Windows Server 2025 security fix",
-          "detail": "Microsoft released an out-of-band hotpatch for a limited set of hotpatch-enabled Windows Server 2025 devices. The affected path is specific: devices installed the October 2026 OOB update KB5134137, and the December hotpatch fix for CVE-2026-122215 failed to apply. Review systems on that path for the OOB remediation.",
-          "product": "Windows Server",
+          "title": "Windows Server 2025 receives an out-of-band hotpatch remediation",
+          "detail": "Microsoft released an out-of-band hotpatch for a limited number of hotpatch-enabled Windows Server 2025 devices. The affected devices had installed October 2026 out-of-band update KB5134137, after which the December hotpatch security fix for CVE-2026-122215 could fail to apply.",
+          "product": "Windows Server 2025 hotpatch",
           "sourceId": "MC1585009"
         },
         {
-          "title": "Optional SMI-S creates a separate Windows Server 2025 hotpatch path",
-          "detail": "SMI-S is off by default. Devices where it has not been enabled can continue deploying December hotpatch KB5134633 through the existing process without a restart; the Message Center notice says action is required when SMI-S was manually enabled, so those systems need separate handling.",
-          "product": "Windows Server",
+          "title": "Manually enabled SMI-S remains the exception to normal hotpatch handling",
+          "detail": "Most hotpatch-enrolled devices need no action. Where optional SMI-S has not been enabled, Microsoft says to continue deploying December update KB5134633 through the existing process without a restart; devices with SMI-S manually enabled require additional handling.",
+          "product": "Windows Server 2025 hotpatch",
           "sourceId": "MC1584388"
         },
         {
-          "title": "Windows Server 2016 extended support ends January 13, 2027",
-          "detail": "All editions of Windows Server 2016 reach the end of extended support on January 13, 2027. The January 2027 Windows security update will be the last update provided during extended support, making the date the key cutoff for reviewing remaining Server 2016 instances and support plans.",
-          "product": "Windows Server",
+          "title": "Windows Server 2016 reaches extended-support end on January 13",
+          "detail": "All editions of Windows Server 2016 reach the end of extended support on January 13, 2027. The January 2027 Windows security update will be the final update provided during extended support.",
+          "product": "Windows Server 2016",
           "sourceId": "MC1588463"
         },
         {
-          "title": "Learn front matter was normalized on the Windows Server retirement topic",
-          "detail": "The supplied diff for Features Removed or No Longer Developed in Windows Server replaces `layout: Conceptual` with `schema: Conceptual`, adds `page_type: conceptual`, `locale: en-us`, `platformId`, and a GitHub feedback URL, and changes `ms.date` from `2026-11-16T00:00:00.0000000Z` to `2026-11-16T00:00:00Z`.",
-          "product": "Windows Server",
-          "sourceId": "doc-2026-12-16-features-removed-or-no-longer-developed-in-windows-server-1039"
+          "title": "Windows Admin Center 2611 documents virtualization and installer changes",
+          "detail": "The release history now lists version 2611 as the latest release, including Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
+          "product": "Windows Admin Center",
+          "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
+        },
+        {
+          "title": "Hotpatch Azure Edition guidance changes its documented value to 0x2000",
+          "detail": "The Enable Hotpatch Azure Edition page changes the documented Value from 0x1000 to 0x2000, while also updating its date and ontology references. Administrators following the procedure should verify the revised value before copying the guidance.",
+          "product": "Windows Server Hotpatch Azure Edition",
+          "sourceId": "doc-2026-12-04-enable-hotpatch-azure-edition-07"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T03:55:03.932Z",
+      "generatedAt": "2026-12-16T04:51:40.988Z",
       "usage": {
-        "inputTokens": 25060,
-        "outputTokens": 4800,
-        "costUsd": 0.010772
+        "inputTokens": 6368,
+        "outputTokens": 11293,
+        "costUsd": 0.014825
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-16T03:55:03.932Z",
+  "generatedAt": "2026-12-16T04:51:40.988Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -975,22 +1011,22 @@
       "costUsd": 0.007293
     },
     "2026-12-16": {
-      "inputTokens": 98143,
-      "outputTokens": 12209,
-      "requests": 3,
-      "costUsd": 0.034279
+      "inputTokens": 114080,
+      "outputTokens": 29801,
+      "requests": 6,
+      "costUsd": 0.058577
     }
   },
   "lastRun": {
-    "inputTokens": 98143,
-    "outputTokens": 12209,
+    "inputTokens": 15937,
+    "outputTokens": 17592,
     "requests": 3,
-    "costUsd": 0.034279
+    "costUsd": 0.024298
   },
   "totalUsage": {
-    "inputTokens": 251867,
-    "outputTokens": 184338,
-    "requests": 54,
-    "costUsd": 0.271578
+    "inputTokens": 267804,
+    "outputTokens": 201930,
+    "requests": 57,
+    "costUsd": 0.295876
   }
 }
