@@ -507,6 +507,34 @@
         "outputTokens": 533,
         "costUsd": 0.000846
       }
+    },
+    "2026-12-16": {
+      "headline": "Certification Authority restore example gains nonbreaking spacing in metadata cleanup",
+      "overview": "The period was dominated by mechanical Microsoft Learn maintenance: all 2,585 recorded items were updates, with no new or removed entries and no Message Center items. The supplied diffs primarily normalize page metadata, including schemas, page types, platform IDs, timestamps, feedback links, and title formatting. The clearest procedure-level edit is in the AD CS migration article, where the separator before the quoted database-backup path changes from a regular space to a nonbreaking space.",
+      "adminImpact": "Operational impact is concentrated in documentation consumers rather than server configuration. Administrators should review the AD CS migration step before copying it into scripts because the separator in the rendered certutil command changed character type. Systems that parse Learn front matter or headings should accommodate normalized schema and page-type fields, timestamps without fractional seconds, added feedback URLs, and removed “| Microsoft Learn” title suffixes.",
+      "keyChanges": [
+        {
+          "title": "Windows Server page front matter receives a standardized schema",
+          "detail": "The representative Windows Server change replaces `layout: Conceptual` and `item_type: Content` with explicit `schema: Conceptual` and `page_type: conceptual`, adds locale and platform metadata, changes `ms.date` from fractional-second ISO format to `...Z`, adds a GitHub feedback URL, and removes the `| Microsoft Learn` suffix from the heading.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-16-features-removed-or-no-longer-developed-in-windows-server-1039"
+        },
+        {
+          "title": "AD CS migration command changes its separator character",
+          "detail": "Step 4 changes `certutil.exe -f -restoredb \"CA Database Backup Directory\"` to `certutil.exe -f -restoredb \"CA Database Backup Directory\"`. The command, switches, and backup-directory placeholder remain the same while the ordinary space before the quoted path becomes a nonbreaking space.",
+          "product": "AD CS",
+          "sourceId": "doc-2026-12-16-migrate-a-certification-authority-in-windows-server-1078"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-16T03:55:03.932Z",
+      "usage": {
+        "inputTokens": 25923,
+        "outputTokens": 4308,
+        "costUsd": 0.010354
+      }
     }
   },
   "weeks": {
@@ -731,6 +759,40 @@
         "outputTokens": 1584,
         "costUsd": 0.002125
       }
+    },
+    "2026-12-14": {
+      "headline": "Protected Accounts guidance updates Pass-the-Hash wording amid Windows Server metadata refresh",
+      "overview": "The week was dominated by documentation maintenance: all 2,585 recorded items were updates, with no new or removed entries. The supplied diffs mainly normalize Learn front matter—schema, page type, platform IDs, locale, date formatting, product metadata, and GitHub feedback URLs. The meaningful content exceptions were revised wording in the Protected Accounts guidance and a formatting-only change to an AD CS migration command.",
+      "adminImpact": "No deployment, policy, setting, prerequisite, or availability change is evidenced in the supplied diffs. Administrators who reference the Protected Accounts article should note its revised Pass-the-Hash terminology and named guidance link. The changed whitespace in the certification-authority restore command does not require a procedural change.",
+      "keyChanges": [
+        {
+          "title": "Learn pages adopt normalized front matter and metadata",
+          "detail": "The representative Appendix D update replaces legacy front-matter patterns with `page_type: conceptual` and `schema: Conceptual`, adds `platformId` and `locale`, normalizes `ms.date` from seven fractional digits to a trailing `Z`, and adds a GitHub feedback URL. Similar structural edits recur throughout the supplied sample.",
+          "product": "Active Directory",
+          "sourceId": "doc-2026-12-16-appendix-d-securing-built-in-administrator-accounts-in-active-directory-1300"
+        },
+        {
+          "title": "Protected Accounts guidance revises Pass-the-Hash terminology",
+          "detail": "The Security article changes “Pass-the-hash (PtH)” to “Pass-the-Hash (PtH),” replaces generic wording about previously published guidance with the named link “Mitigating Pass-the-Hash and Other Credential Theft,” and drops “new” from the sentence saying Windows Server 2012 R2 includes features to mitigate the attacks. The page also adds the `ai-usage: ai-assisted` metadata field.",
+          "product": "Security",
+          "sourceId": "doc-2026-12-16-how-to-configure-protected-accounts-2294"
+        },
+        {
+          "title": "AD CS migration example changes command spacing",
+          "detail": "The `certutil.exe -f -restoredb \"CA Database Backup Directory\"` example now uses a non-breaking space between `-restoredb` and the quoted directory argument. The command tokens and argument value remain unchanged.",
+          "product": "AD CS",
+          "sourceId": "doc-2026-12-16-migrate-a-certification-authority-in-windows-server-1078"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-16T03:55:03.932Z",
+      "usage": {
+        "inputTokens": 47160,
+        "outputTokens": 3101,
+        "costUsd": 0.013153
+      }
     }
   },
   "months": {
@@ -781,65 +843,53 @@
       }
     },
     "2026-12": {
-      "headline": "Windows Server 2025 hotpatch fix lands before Server 2016’s January 13 support cutoff",
-      "overview": "December brought targeted Windows Server servicing action: an out-of-band hotpatch for a limited Windows Server 2025 population and a January 13, 2027, end-of-extended-support deadline for Windows Server 2016. Windows Admin Center guidance expanded around Virtualization Mode recovery, while the Azure Edition hotpatch procedure changed its documented value from 0x1000 to 0x2000.",
-      "adminImpact": "Check Windows Server 2025 hotpatch-enabled devices that installed October’s OOB update KB5134137 for the population affected by the missed CVE-2026-122215 fix. For December’s KB5134633 hotpatch, systems without manually enabled SMI-S can continue using the existing deployment process without a restart. Treat January 13, 2027, as the Windows Server 2016 extended-support cutoff, and review the updated 0x2000 value when following the Azure Edition hotpatch procedure.",
+      "headline": "Windows Server 2025 gets targeted OOB hotpatch as Server 2016 support ends",
+      "overview": "December’s administrator-facing story was Windows Server servicing: Microsoft issued a targeted out-of-band hotpatch for Windows Server 2025, separately flagged manually enabled SMI-S as an exception to the normal December hotpatch path, and set January 13, 2027, as the end of extended support for Windows Server 2016. The documentation workload was largely maintenance-oriented; supplied diffs mainly normalize Learn front matter, including schema, page type, locale, platform ID, feedback URLs, and date formatting.",
+      "adminImpact": "Review Windows Server 2025 hotpatch-enrolled devices that installed KB5134137, then separate systems with manually enabled SMI-S from the default December hotpatch process. For Windows Server 2016, use January 13, 2027—and the January 2027 security update—as the support-planning cutoff. Documentation consumers should account for the updated page metadata when maintaining internal references and runbooks.",
       "keyChanges": [
         {
           "title": "OOB hotpatch addresses a missed Windows Server 2025 security fix",
-          "detail": "Microsoft released an out-of-band hotpatch for a limited number of hotpatch-enabled Windows Server 2025 devices where the December 2026 fix for CVE-2026-122215 failed to apply after installation of October’s OOB update, KB5134137. Administrators should identify devices matching those conditions and assess the released update.",
+          "detail": "Microsoft released an out-of-band hotpatch for a limited set of hotpatch-enabled Windows Server 2025 devices. The affected path is specific: devices installed the October 2026 OOB update KB5134137, and the December hotpatch fix for CVE-2026-122215 failed to apply. Review systems on that path for the OOB remediation.",
           "product": "Windows Server",
           "sourceId": "MC1585009"
         },
         {
-          "title": "Manually enabled SMI-S systems require special hotpatch handling",
-          "detail": "The December Windows Server 2025 hotpatch notice limits special handling to devices where the optional SMI-S feature was manually enabled. Devices without SMI-S can continue deploying KB5134633 through the existing process without a restart.",
+          "title": "Optional SMI-S creates a separate Windows Server 2025 hotpatch path",
+          "detail": "SMI-S is off by default. Devices where it has not been enabled can continue deploying December hotpatch KB5134633 through the existing process without a restart; the Message Center notice says action is required when SMI-S was manually enabled, so those systems need separate handling.",
           "product": "Windows Server",
           "sourceId": "MC1584388"
         },
         {
           "title": "Windows Server 2016 extended support ends January 13, 2027",
-          "detail": "All Windows Server 2016 editions reach the end of extended support on January 13, 2027. The January 2027 Windows security update will be the last one provided during extended support.",
+          "detail": "All editions of Windows Server 2016 reach the end of extended support on January 13, 2027. The January 2027 Windows security update will be the last update provided during extended support, making the date the key cutoff for reviewing remaining Server 2016 instances and support plans.",
           "product": "Windows Server",
           "sourceId": "MC1588463"
         },
         {
-          "title": "Windows Admin Center documents encrypted Virtualization Mode database recovery",
-          "detail": "A new guide covers creating, validating, restoring, and monitoring recovery of the encrypted Virtualization Mode management database. Its prerequisites include the required roles, encryption passwords, compatible gateways, certificates, and UNC-share permissions.",
-          "product": "Management",
-          "sourceId": "doc-2026-12-04-windows-admin-center-virtualization-mode-backup-04"
-        },
-        {
-          "title": "Azure Edition hotpatch guidance changes the documented value to 0x2000",
-          "detail": "The Enable Hotpatch Azure Edition procedure now records the Value as 0x2000 rather than 0x1000; the page date and ontology references were also updated. Administrators following that procedure should review the revised setting.",
+          "title": "Learn front matter was normalized on the Windows Server retirement topic",
+          "detail": "The supplied diff for Features Removed or No Longer Developed in Windows Server replaces `layout: Conceptual` with `schema: Conceptual`, adds `page_type: conceptual`, `locale: en-us`, `platformId`, and a GitHub feedback URL, and changes `ms.date` from `2026-11-16T00:00:00.0000000Z` to `2026-11-16T00:00:00Z`.",
           "product": "Windows Server",
-          "sourceId": "doc-2026-12-04-enable-hotpatch-azure-edition-07"
+          "sourceId": "doc-2026-12-16-features-removed-or-no-longer-developed-in-windows-server-1039"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-12T17:06:24.145Z",
+      "generatedAt": "2026-12-16T03:55:03.932Z",
       "usage": {
-        "inputTokens": 2590,
-        "outputTokens": 3170,
-        "costUsd": 0.004322
+        "inputTokens": 25060,
+        "outputTokens": 4800,
+        "costUsd": 0.010772
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-12T17:06:24.145Z",
+  "generatedAt": "2026-12-16T03:55:03.932Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-07": {
-      "inputTokens": 2666,
-      "outputTokens": 1769,
-      "requests": 3,
-      "costUsd": 0.002656
-    },
     "2026-11-11": {
       "inputTokens": 4388,
       "outputTokens": 5518,
@@ -923,18 +973,24 @@
       "outputTokens": 5287,
       "requests": 3,
       "costUsd": 0.007293
+    },
+    "2026-12-16": {
+      "inputTokens": 98143,
+      "outputTokens": 12209,
+      "requests": 3,
+      "costUsd": 0.034279
     }
   },
   "lastRun": {
-    "inputTokens": 4743,
-    "outputTokens": 5287,
+    "inputTokens": 98143,
+    "outputTokens": 12209,
     "requests": 3,
-    "costUsd": 0.007293
+    "costUsd": 0.034279
   },
   "totalUsage": {
-    "inputTokens": 153724,
-    "outputTokens": 172129,
-    "requests": 51,
-    "costUsd": 0.237299
+    "inputTokens": 251867,
+    "outputTokens": 184338,
+    "requests": 54,
+    "costUsd": 0.271578
   }
 }
