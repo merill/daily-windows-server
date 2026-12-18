@@ -1,0 +1,61 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "WindowsServerDocs/manage/windows-admin-center/deploy/install.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/WindowsServerDocs/manage/windows-admin-center/deploy/install.md b/WindowsServerDocs/manage/windows-admin-center/deploy/install.md\nindex bee28d3..928e1eb 100644\n--- a/WindowsServerDocs/manage/windows-admin-center/deploy/install.md\n+++ b/WindowsServerDocs/manage/windows-admin-center/deploy/install.md\n@@ -48,7 +48,7 @@ New to Windows Admin Center? Learn more about [Windows Admin Center](../overview\n - Admin privileges or equivalent permissions on the machine where you're installing Windows Admin Center.\r\n - Download the Windows Admin Center installer from the [Windows Admin Center Evaluation Center](https://www.microsoft.com/evalcenter/download-windows-admin-center) to the machine where you want to install Windows Admin Center.\r\n - For Virtualization Mode, a dedicated Windows Server machine with:\r\n-    - Windows Server 2022 (version 20348.4294 or higher) or Windows Server 2025 Standard or Datacenter edition\r\n+    - Windows Server 2022 (version 20348.4893 or higher) or Windows Server 2025 Standard or Datacenter edition\r\n     - At least four processor cores.\r\n     - At least 8 GB of memory.\r\n     - At least 10 GB of available disk space.\r\n",
+      "baseCommitSha": "829fe7fe5d1a106366ecb1d56a53d8403657f251",
+      "commitSha": "319f06330abee5c51ba20ed0b762803a58b724c6",
+      "commitMessage": "Mirror Learn: 1 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 23:11:04 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/manage/windows-admin-center/deploy/install.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/deploy/install",
+      "eventId": "windows-server-docs:319f06330abee5c51ba20ed0b762803a58b724c6:modified:WindowsServerDocs/manage/windows-admin-center/deploy/install.md",
+      "firstSeenAt": "2026-12-18T02:29:09.609Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Windows Server 2022 minimum version requirement increased",
+        "summary": "The installation documentation now requires Windows Server 2022 version 20348.4893 or later, replacing 20348.4294. Windows Server 2025 Standard and Datacenter remain supported.",
+        "adminImpact": "Before deploying, ensure Windows Server 2022 systems meet the updated minimum version requirement.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 1,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 1 updated, and 0 removed Windows Server documentation files across 1 documentation area.",
+    "groups": [
+      {
+        "category": "Feature update",
+        "title": "Management and Azure Arc",
+        "summary": "The installation documentation now requires Windows Server 2022 version 20348.4893 or later, replacing 20348.4294. Windows Server 2025 Standard and Datacenter remain supported.",
+        "sourceFiles": [
+          "WindowsServerDocs/manage/windows-admin-center/deploy/install.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Feature update",
+        "headline": "Management and Azure Arc",
+        "detail": "The installation documentation now requires Windows Server 2022 version 20348.4893 or later, replacing 20348.4294. Windows Server 2025 Standard and Datacenter remain supported."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

@@ -599,6 +599,28 @@
         "outputTokens": 3629,
         "costUsd": 0.004944
       }
+    },
+    "2026-12-18": {
+      "headline": "Windows Server 2022 installation now requires build 20348.4893 or later",
+      "overview": "The Install guidance raises the minimum Windows Server 2022 version from 20348.4294 to 20348.4893. Windows Server 2025 Standard and Datacenter remain supported.",
+      "adminImpact": "Before deploying, verify that Windows Server 2022 systems meet version 20348.4893 or later.",
+      "keyChanges": [
+        {
+          "title": "Windows Server 2022 minimum version increased",
+          "detail": "Installation documentation now requires Windows Server 2022 version 20348.4893 or later, replacing the previous minimum of 20348.4294. Windows Server 2025 Standard and Datacenter remain supported.",
+          "product": "Management",
+          "sourceId": "doc-2026-12-18-install-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-18T02:29:16.232Z",
+      "usage": {
+        "inputTokens": 1037,
+        "outputTokens": 560,
+        "costUsd": 0.000879
+      }
     }
   },
   "weeks": {
@@ -825,49 +847,43 @@
       }
     },
     "2026-12-14": {
-      "headline": "Windows Admin Center 2611 is now latest, with virtualization and installer mode choices",
-      "overview": "This was a documentation-heavy week: all 50 recorded entries were updates, with no new or removed items. Most changes involved metadata, accessibility, formatting, diagrams, or sample values. The meaningful exceptions were Windows Admin Center 2611 details, explicit installation prerequisites, tighter AD FS administrative-access guidance, safer credential-handling examples, and expanded Windows Server activation troubleshooting.",
-      "adminImpact": "Track the Windows Admin Center 2611 capabilities and verify installation targets against Windows Server 2022 version 20348.4294 or later, or Windows Server 2025 Standard or Datacenter. For AD FS multifactor-authentication configuration, use dedicated least-privilege accounts and remove or deactivate their extra access afterward. When copying revised scripts, expect interactive credential prompts and verify that certificate thumbprints and product keys match the target environment.",
+      "headline": "Windows Admin Center 2611 brings virtualization mode as Server 2022 prerequisites tighten",
+      "overview": "The week’s most consequential updates center on Windows Admin Center: version 2611 is now identified as the latest release, while installation guidance raises the Windows Server 2022 minimum to version 20348.4893. Security-focused procedure changes also replace embedded credentials with interactive prompts and require tighter administrative access for AD FS multifactor authentication setup. Most remaining updates refine metadata, screenshots, examples, or sample network values.",
+      "adminImpact": "Before installing Windows Admin Center, verify that Windows Server 2022 targets meet version 20348.4893 or later; Windows Server 2025 Standard and Datacenter remain supported. Review the 2611 capabilities, use the revised secure credential prompts in affected procedures, and apply dedicated least-privilege accounts for AD FS multifactor authentication configuration.",
       "keyChanges": [
         {
-          "title": "Windows Admin Center release history now identifies version 2611 as latest",
-          "detail": "The release history lists version 2611 as the latest release and describes Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
+          "title": "Windows Admin Center 2611 adds virtualization and installation improvements",
+          "detail": "The release history now lists version 2611 as the latest release, with Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
           "product": "Management",
           "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
         },
         {
-          "title": "Windows Admin Center installation prerequisites now specify supported server targets",
-          "detail": "The installation page now lists Windows Server 2022 version 20348.4294 or later, and Windows Server 2025 Standard or Datacenter edition. Administrators should verify these requirements before installing.",
+          "title": "Windows Server 2022 installation minimum rises to build 20348.4893",
+          "detail": "The installation guidance replaces the previous Windows Server 2022 minimum of version 20348.4294 with 20348.4893 or later. Windows Server 2025 Standard and Datacenter remain supported.",
           "product": "Management",
-          "sourceId": "doc-2026-12-16-install-windows-admin-center-20"
+          "sourceId": "doc-2026-12-18-install-01"
         },
         {
-          "title": "AD FS multifactor-authentication guidance specifies temporary least-privilege access",
+          "title": "AD FS multifactor authentication guidance adopts least-privilege setup",
           "detail": "The procedure now recommends dedicated administrative accounts, granting only the access required during configuration, and removing or deactivating that access afterward. The sample MFA email address was also replaced with a generic address.",
           "product": "AD FS",
           "sourceId": "doc-2026-12-16-configure-ad-fs-and-microsoft-entra-multifactor-authentication-18"
         },
         {
-          "title": "Software Inventory Logging examples replace embedded secrets with secure prompts",
-          "detail": "The examples now use Get-Credential and Read-Host -AsSecureString instead of plaintext credential and certificate-password commands. Sample certificate thumbprints were also refreshed, so administrators copying the examples must supply their own values.",
+          "title": "Software Inventory Logging examples stop embedding credentials",
+          "detail": "The examples replace plaintext credential and certificate-password commands with Get-Credential and Read-Host -AsSecureString, so administrators enter network and certificate credentials interactively. Sample certificate thumbprints were also refreshed.",
           "product": "Administration",
           "sourceId": "doc-2026-12-16-software-inventory-logging-aggregator-01"
-        },
-        {
-          "title": "Windows Server activation recovery guidance adds prerequisites and version scope",
-          "detail": "The Tokens.dat procedure now explains that generic activation failures may be addressed by rebuilding Tokens.dat and reinstalling the product key. It adds local administrator access and the correct key as prerequisites and explicitly lists Windows 11 and later Windows Server versions.",
-          "product": "Windows Server",
-          "sourceId": "doc-2026-12-16-rebuild-the-windows-activation-tokens-dat-file-05"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-17T02:29:38.679Z",
+      "generatedAt": "2026-12-18T02:29:16.232Z",
       "usage": {
-        "inputTokens": 6621,
-        "outputTokens": 3740,
-        "costUsd": 0.005812
+        "inputTokens": 6732,
+        "outputTokens": 2079,
+        "costUsd": 0.003841
       }
     }
   },
@@ -919,65 +935,59 @@
       }
     },
     "2026-12": {
-      "headline": "Windows Server 2025 gets an out-of-band hotpatch as Server 2016 support deadline nears",
-      "overview": "December’s most consequential items were Windows Server servicing and lifecycle changes. Microsoft released an out-of-band hotpatch for a limited Windows Server 2025 hotpatch-enabled population where the December fix for CVE-2026-122215 failed to apply after October’s KB5134137. Windows Server 2016 reaches the end of extended support on January 13, 2027. Windows Admin Center 2611 and new Virtualization Mode guidance were the period’s most substantive documentation developments; much of the remaining activity involved metadata, formatting, accessibility, or example updates.",
-      "adminImpact": "Check Windows Server 2025 hotpatch-enabled systems for KB5134137 and determine whether the optional SMI-S feature was manually enabled. Systems without SMI-S can continue deploying KB5134633 through the existing process without a restart, while the affected KB5134137 cohort should review the out-of-band remediation. Include January 13, 2027, in Windows Server 2016 lifecycle plans. For planned Windows Admin Center Virtualization Mode deployments, validate the documented certificate, encryption-password, gateway, role, and UNC-share prerequisites.",
+      "headline": "Windows Server 2025 gets a hotpatch repair as Server 2016 extended support ends",
+      "overview": "December’s meaningful developments clustered around Windows Server servicing and Windows Admin Center operations. Windows Server 2025 received an out-of-band hotpatch for a limited set of devices where the December fix for CVE-2026-122215 failed to apply after October’s KB5134137; a related notice says devices without manually enabled SMI-S can continue deploying KB5134633 without a restart. Windows Server 2016 reaches the end of extended support on January 13, 2027, with that month’s security update scheduled to be the last. Windows Admin Center guidance identifies version 2611 as the latest release and adds operational material for Virtualization Mode, including certificate management, RBAC, storage onboarding, Azure Arc, and encrypted database recovery. Most remaining edits were documentation maintenance, with concrete exceptions including a Hotpatch Azure Edition value change from 0x1000 to 0x2000, safer interactive credential prompts in Software Inventory Logging examples, and a new Windows Server guide for running Qwen3-Coder 30B locally with vLLM and WSL 2.",
+      "adminImpact": "Prioritize identifying hotpatch-enabled Windows Server 2025 devices that installed KB5134137 and review the out-of-band remediation. If SMI-S was not manually enabled, KB5134633 remains the documented no-restart deployment path; manually enabled SMI-S requires the separate action described in the notice. Treat January 13, 2027, as the Windows Server 2016 extended-support planning cutoff. For Windows Admin Center, assess version 2611 and assemble the documented roles, encryption passwords, compatible gateways, certificates, and UNC-share permissions before implementing Virtualization Mode database recovery. Administrators following the changed procedures should use the revised Hotpatch value and interactive secure-credential prompts. The local AI deployment applies only to planned workloads",
       "keyChanges": [
         {
-          "title": "Out-of-band hotpatch addresses failed Windows Server 2025 CVE application",
-          "detail": "Microsoft released an out-of-band hotpatch for a limited number of hotpatch-enabled Windows Server 2025 devices. The devices had installed October’s KB5134137, after which the security fix for CVE-2026-122215 in the December hotpatch update failed to apply.",
-          "product": "Windows Server 2025",
+          "title": "Windows Server 2025 hotpatch repairs a missed CVE fix after KB5134137",
+          "detail": "Microsoft issued an out-of-band hotpatch for a limited set of hotpatch-enabled devices. On devices that installed October 2026 out-of-band update KB5134137, the security fix for CVE-2026-122215 included in the December hotpatch did not apply. Review affected device history and deploy the remediation where applicable.",
+          "product": "Windows Server",
           "sourceId": "MC1585009"
         },
         {
-          "title": "Optional SMI-S requires separate handling in the December hotpatch path",
-          "detail": "Most hotpatch-enrolled Windows Server 2025 devices need no special action. If SMI-S has not been enabled, administrators can continue deploying KB5134633 through their existing process without a restart; the notice specifically calls for action when the optional, off-by-default SMI-S feature was manually enabled.",
-          "product": "Windows Server 2025",
+          "title": "Manually enabled SMI-S changes Windows Server 2025 hotpatch handling",
+          "detail": "SMI-S is optional and off by default. Most hotpatch-enrolled devices need no special action; systems where SMI-S has not been enabled can continue deploying December 2026 hotpatch KB5134633 through the existing process without a restart. Administrators who manually enabled SMI-S must follow the separate action-required guidance.",
+          "product": "Windows Server",
           "sourceId": "MC1584388"
         },
         {
           "title": "Windows Server 2016 extended support ends January 13, 2027",
-          "detail": "All Windows Server 2016 editions reach the end of extended support on January 13, 2027. The January 2027 Windows security update will be the final update provided during extended support.",
-          "product": "Windows Server 2016",
+          "detail": "All Windows Server 2016 editions reach the end of extended support on January 13, 2027. The January 2027 Windows security update is scheduled to be the last update provided during extended support, making the date an immediate lifecycle planning milestone.",
+          "product": "Windows Server",
           "sourceId": "MC1588463"
         },
         {
-          "title": "Windows Admin Center 2611 is documented with Virtualization Mode and installer choices",
-          "detail": "The release history now lists version 2611 as the latest release and records Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
+          "title": "Windows Admin Center release history identifies version 2611 as latest",
+          "detail": "The release-history entry now lists version 2611 and names Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes. Administrators evaluating Windows Admin Center can use those details to assess the release and installation path.",
           "product": "Windows Admin Center",
           "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
         },
         {
-          "title": "New Virtualization Mode guidance covers encrypted database backup and restore",
-          "detail": "A new article documents how to create, validate, restore, and monitor recovery of the encrypted Virtualization Mode management database. Its prerequisites include required roles, encryption passwords, compatible gateways, certificates, and UNC-share permissions.",
-          "product": "Windows Admin Center Virtualization Mode",
+          "title": "Virtualization Mode gets an encrypted management-database recovery runbook",
+          "detail": "New guidance covers creating, validating, restoring, and monitoring recovery of the encrypted Virtualization Mode management database. The documented prerequisites include required roles, encryption passwords, compatible gateways, certificates, and UNC-share permissions.",
+          "product": "Windows Admin Center",
           "sourceId": "doc-2026-12-04-windows-admin-center-virtualization-mode-backup-04"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-17T02:29:38.679Z",
+      "generatedAt": "2026-12-18T02:29:16.232Z",
       "usage": {
-        "inputTokens": 6466,
-        "outputTokens": 7445,
-        "costUsd": 0.010227
+        "inputTokens": 6458,
+        "outputTokens": 10622,
+        "costUsd": 0.014038
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-17T02:29:38.679Z",
+  "generatedAt": "2026-12-18T02:29:16.232Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-12": {
-      "inputTokens": 4261,
-      "outputTokens": 6341,
-      "requests": 3,
-      "costUsd": 0.008461
-    },
     "2026-11-13": {
       "inputTokens": 4977,
       "outputTokens": 5856,
@@ -1061,18 +1071,24 @@
       "outputTokens": 14814,
       "requests": 3,
       "costUsd": 0.020984
+    },
+    "2026-12-18": {
+      "inputTokens": 14227,
+      "outputTokens": 13261,
+      "requests": 3,
+      "costUsd": 0.018759
     }
   },
   "lastRun": {
-    "inputTokens": 16035,
-    "outputTokens": 14814,
+    "inputTokens": 14227,
+    "outputTokens": 13261,
     "requests": 3,
-    "costUsd": 0.020984
+    "costUsd": 0.018759
   },
   "totalUsage": {
-    "inputTokens": 283839,
-    "outputTokens": 216744,
-    "requests": 60,
-    "costUsd": 0.31686
+    "inputTokens": 298066,
+    "outputTokens": 230005,
+    "requests": 63,
+    "costUsd": 0.335619
   }
 }
