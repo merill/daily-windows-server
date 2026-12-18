@@ -1,5 +1,32 @@
 {
-  "newFiles": [],
+  "newFiles": [
+    {
+      "filename": "WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md",
+      "status": "added",
+      "additions": 363,
+      "deletions": 0,
+      "changes": 363,
+      "patch": "diff --git a/WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md b/WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md\nnew file mode 100644\nindex 0000000..865a28a\n--- /dev/null\n+++ b/WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md\n@@ -0,0 +1,363 @@\n+---\n+title: Get Windows Server 2016 Extended Security Updates | Microsoft Learn\n+description: Windows Server 2016 Extended Security Updates help protect servers. Learn how to enable and verify ESUs through Azure, Azure Arc, or a multiple activation key.\n+canonicalUrl: https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-windows-server-2016\n+platformId: 288002a5-a69f-5db4-da23-0998eea59c91\n+locale: en-us\n+uhfHeaderId: MSDocsHeader-WindowsServer\n+page_type: conceptual\n+breadcrumb_path: /windows-server/breadcrumbs/toc.json\n+feedback_system: Standard\n+recommendations: true\n+ms.service: windows-server\n+ms.subservice: getting-started\n+ms.update-cycle: 365-days\n+ms.topic: how-to\n+author: robinharwood\n+ms.author: roharwoo\n+ms.date: 2026-12-17T00:00:00Z\n+ai-usage: ai-generated\n+ms.mktglfcycl: manage\n+zone_pivot_groups: windows-server-2016-esu-activation-mechanism\n+document_id: c6a993e7-bf55-767c-08f5-8c55824198b7\n+document_version_independent_id: c6a993e7-bf55-767c-08f5-8c55824198b7\n+original_content_git_url: https://github.com/MicrosoftDocs/windowsserverdocs-pr/blob/live/WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md\n+site_name: Docs\n+depot_name: MSDN.WindowsServerDocs-pr\n+schema: Conceptual\n+toc_rel: toc.json\n+pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.WindowsServerDocs-pr/{branchName}{pdfName}\n+feedback_product_url: ''\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: get-started/extended-security-updates-windows-server-2016\n+moniker_range_name: ''\n+source_path: WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md\n+github_feedback_content_git_url: https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md\n+---\n+\n+# Get Windows Server 2016 Extended Security Updates\n+\n+Extended Security Updates (ESUs) provide Critical and Important security updates for eligible servers after support ends. Windows Server 2016 reaches the end of support on January 12, 2027. If you need more time to upgrade or migrate an eligible server, ESUs provide these updates for up to three years, starting January 13, 2027.\r\n+\r\n+Choose an ESU option based on where your Windows Server 2016 Standard or Datacenter server runs. Then enable and verify its ESU entitlement.\r\n+\r\n+## Choose how to get ESUs\r\n+\r\n+Choose the option that matches where your server runs and how you want to manage ESU entitlement:\r\n+\r\n+| Option | Choose this option if |\r\n+| --- | --- |\r\n+| Azure virtual machines | Your Windows Server 2016 virtual machine (VM) runs in Azure. Windows Server 2016 ESUs are a paid offering in Azure. |\r\n+| Azure Arc-enabled servers | You want keyless, Azure-billed ESUs for an eligible physical or virtual server that has a connection to Azure Arc. |\r\n+| Commercial Licensing MAK | You bought ESUs through Commercial Licensing and want to activate an eligible server by using a multiple activation key (MAK). |\r\n+\r\n+Tip\r\n+\r\n+In the selector at the top of this article, select **Azure virtual machines**, **Azure Arc-enabled servers**, or **Commercial Licensing MAK** to see the correct instructions for your ESU option.\r\n+\r\n+::: zone pivot=\"esu-azure-virtual-machines\"\r\n+\r\n+## Enable ESUs on an Azure virtual machine\r\n+\r\n+Use the Azure portal or Azure PowerShell to add the Windows Server 2016 ESU entitlement tag to an Azure VM. Adding the tag opts the VM in to the paid Windows Server 2016 ESU offering.\r\n+\r\n+### Prerequisites\r\n+\r\n+Before you add the ESU entitlement tag, ensure that you have the following resources and permissions:\r\n+\r\n+- An Azure VM that runs Windows Server 2016 Standard or Datacenter.\r\n+- Permission to update tags on the VM.\r\n+- If you use the Azure PowerShell method, [Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) and access to the Azure subscription that contains the VM.\r\n+\r\n+## Add the ESU entitlement tag to an Azure VM\r\n+\r\n+Select the tab for the method that you want to use to add and verify the ESU entitlement tag.\r\n+\r\n+# [Azure portal](#tab/azure-portal)\r\n+In the Azure portal, open the Windows Server 2016 VM and add the ESU entitlement tag from its **Tags** page.\r\n+\r\n+1. Sign in to the [Azure portal](https://portal.azure.com/).\r\n+2. Open the portal menu and select **Virtual machines**. Or enter `Virtual machines` in the search box, and then select the **Virtual machines** service.\r\n+3. On the **Virtual machines** page, select the VM.\r\n+4. From the virtual machine menu, select **Tags**.\r\n+5. In **Name**, enter `platformsettings.host_environment.billingcontext.enableserver2016esu`.\r\n+6. In **Value**, enter `true`.\r\n+7. Select **Apply**.\r\n+8. Refresh the **Tags** page.\r\n+9. Verify that the tag name and value appear on the VM.\r\n+\r\n+# [Azure PowerShell](#tab/azure-powershell)\r\n+Use Azure PowerShell to connect to Azure, select the VM's subscription, and add the ESU entitlement tag without replacing existing tags.\r\n+\r\n+1. Connect to Azure:\r\n+\r\n+    ```powershell\r\n+    Connect-AzAccount\r\n+    ```\r\n+2. In the following commands, replace `<subscription-id>` with the subscription ID, `<resource-group>` with the resource group name, and `<vm-name>` with the VM name. Remove the angle brackets but keep the single quotation marks.\r\n+3. Select the subscription that contains the VM:\r\n+\r\n+    ```powershell\r\n+    Set-AzContext -SubscriptionId '<subscription-id>'\r\n+    ```\r\n+4. Confirm that you can get the target VM:\r\n+\r\n+    ```powershell\r\n+    Get-AzVM -ResourceGroupName '<resource-group>' -Name '<vm-name>'\r\n+    ```\r\n+5. Add the ESU entitlement tag while preserving the VM's existing tags:\r\n+\r\n+    ```powershell\r\n+    Update-AzTag `\r\n+        -ResourceId (\r\n+            '/subscriptions/<subscription-id>/resourceGroups/<resource-group>' +\r\n+            '/providers/Microsoft.Compute/virtualMachines/<vm-name>'\r\n+        ) `\r\n+        -Tag @{\r\n+            'platformsettings.host_environment.billingcontext.enableserver2016esu' = 'true'\r\n+        } `\r\n+        -Operation Merge\r\n+    ```\r\n+6. Get the VM's tags:\r\n+\r\n+    ```powershell\r\n+    Get-AzTag -ResourceId (\r\n+        '/subscriptions/<subscription-id>/resourceGroups/<resource-group>' +\r\n+        '/providers/Microsoft.Compute/virtualMachines/<vm-name>'\r\n+    )\r\n+    ```\r\n+7. Verify that the output contains the tag `platformsettings.host_environment.billingcontext.enableserver2016esu` with the value `true`.\r\n+\r\n+---\r\n+\r\n+### Verify Azure VM entitlement\r\n+\r\n+After you add the tag, trigger the entitlement task and check the registry and event log to confirm that the VM is entitled to ESUs.\r\n+\r\n+1. Sign out of Windows on the VM, and then sign in again to trigger the `ClipESU` scheduled task.\r\n+2. Wait at least 10 minutes for the task's delayed trigger to run.\r\n+3. In Registry Editor, go to `Computer\\HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform\\ESU`, and verify that the `AzureVMESUEntitled` value equals `1`.\r\n+4. In Event Viewer, go to **Applications and Services Logs** &gt; **Microsoft** &gt; **Windows** &gt; **ClipESU** &gt; **Operational**. Find event ID 135, and verify that it contains the following text:\r\n+\r\n+    ```text\r\n+    Azure VM ESU entitlement state: (Entitled). Entitlement tag: (true)\r\n+    ```\r\n+\r\n+The VM is entitled to receive Windows Server 2016 ESUs when the registry value and event show the expected results.\r\n+\r\n+::: zone-end\r\n+\r\n+::: zone pivot=\"esu-azure-arc-enabled-servers\"\r\n+\r\n+## Enable ESUs through Azure Arc\r\n+\r\n+Use Azure Arc-enabled servers for keyless ESU enrollment. Configure Windows Server 2016 ESUs in the Azure portal starting August 3, 2026. Billing begins January 13, 2027.\r\n+\r\n+### Prerequisites\r\n+\r\n+Before you enroll servers, ensure that you meet the following Azure Arc and licensing requirements:\r\n+\r\n+- A server running Windows Server 2016 Standard or Datacenter that's connected to Azure by using Azure Arc-enabled servers.\r\n+- Azure Connected Machine agent version 1.62 or later.\r\n+- The [Contributor](/en-us/azure/role-based-access-control/built-in-roles#contributor) role in [Azure RBAC](/en-us/azure/role-based-access-control/overview) to create and assign ESUs to Arc-enabled servers.\r\n+- Applicable licensing coverage. Plan and prepare to onboard your machines by following [Prepare to deliver Extended Security Updates for Windows Server](/en-us/azure/azure-arc/servers/prepare-extended-security-updates?pivots=windows-server-2016).\r\n+\r\n+## Manage Windows Server 2016 ESU licenses in Azure Arc\r\n+\r\n+Use the **Windows Server 2016 ESU licenses** page to view and create ESU licenses and view eligible resources.\r\n+\r\n+1. From your browser, sign in to the [Azure portal](https://portal.azure.com).\r\n+2. Go to the **Azure Arc** page. In the service menu, under **Licenses**, select the **Windows Server 2016 ESU licenses** offering.\r\n+\r\n+    [![Screenshot of the Azure portal Windows Server 2016 ESU page with the Licenses tab selected and the Eligible resources tab available.](media/extended-security-updates-windows-server-2016/extended-security-updates-2016-main-window.png)](media/extended-security-updates-windows-server-2016/extended-security-updates-2016-main-window.png#lightbox)\r\n+\r\n+## Create Windows Server 2016 ESU licenses in Azure Arc\r\n+\r\n+First, provision Extended Security Update licenses from Azure Arc. You can link these licenses to one or more Azure Arc-enabled servers running Windows Server 2016.\r\n+\r\n+Note\r\n+\r\n+To provision ESU licenses, you must attest that your Windows Server licenses have Software Assurance (SA) or Services Provider License Agreement (SPLA) coverage.\r\n+\r\n+For Windows Server 2016, specify the SKU (Standard or Datacenter) and the number of cores when you create the license. Unlike Windows Server 2012, you select the core type (physical or virtual) later, when you enable ESUs on your machines. You can also provision the license in a deactivated state so that it doesn't initiate billing or be functional on creation.\r\n+\r\n+1. On the license page, select **Create**.\r\n+2. On the license creation page, provide the following information:\r\n+\r\n+    - **Resource group**: Select the resource group for the license.\r\n+    - **License name**: Enter a name for the license.\r\n+    - **Activation status**: Select the activation status.\r\n+    - **Region**: Select your region.\r\n+    - **SKU**: Select **Windows Server 2016 Standard** or **Windows Server 2016 Datacenter**.\r\n+    - **Number of cores**: Enter the number of cores that the license supports.\r\n+\r\n+    For details on how to complete this step, see [License provisioning guidelines for Extended Security Updates for Windows Server](/en-us/azure/azure-arc/servers/license-extended-security-updates).\r\n+3. Select **Next**.\r\n+4. Confirm that your Windows Server licenses have SA or SPLA coverage.\r\n+5. Select **Create**.\r\n+\r\n+    The license you created appears in the list. You can link it to one or more Arc-enabled servers by following the steps in the next section.\r\n+\r\n+## Link Windows Server 2016 ESU licenses to Azure Arc-enabled servers\r\n+\r\n+Select one or more Arc-enabled servers to link to an Extended Security Update license. After you link a server to an activated ESU license, the server can receive Windows Server ESUs.\r\n+\r\n+You have the flexibility to configure your patching solution of choice to receive these updates, whether that's [Azure Update Manager](/en-us/azure/update-center/overview), [Windows Server Update Services](../administration/windows-server-update-services/get-started/windows-server-update-services-wsus), Microsoft Update, [Microsoft Endpoint Configuration Manager](/en-us/mem/configmgr/core/understand/introduction), or a third-party patch management solution.\r\n+\r\n+1. Select the **Eligible resources** tab to view a list of all your Azure Arc-enabled servers running Windows Server 2016.\r\n+\r\n+    [![Screenshot of the Azure portal Windows Server 2016 ESU page with the Eligible resources tab selected and two servers listed.](media/extended-security-updates-windows-server-2016/extended-security-updates-2016-eligible-resources.png)](media/extended-security-updates-windows-server-2016/extended-security-updates-2016-eligible-resources.png#lightbox)\r\n+\r\n+    The **ESUs status** column indicates whether the machine is enabled for ESUs.\r\n+2. Select one or more machines in the list.\r\n+3. Select **Enable ESUs**.\r\n+\r\n+In the **Enable ESUs** dialog:\r\n+\r\n+1. Select the **Core type**: **Physical cores** or **Virtual cores**.\r\n+2. Select the ESU license that you created.\r\n+3. Select **Enable**.\r\n+\r\n+After the **Enable ESUs** dialog closes, verify the enrollment:\r\n+\r\n+1. On the **Eligible resources** tab, verify that the selected machines have a status of **Enabled**.\r\n+2. On each selected server, run `azcmagent show`.\r\n+3. Verify that the **Extended Security Updates** section shows a status of **Active**.\r\n+\r\n+If problems occur during the enablement process, see [Troubleshoot delivery of Extended Security Updates for Windows Server](/en-us/azure/azure-arc/servers/troubleshoot-extended-security-updates) for assistance.\r\n+\r\n+::: zone-end\r\n+\r\n+::: zone pivot=\"esu-commercial-licensing-mak\"\r\n+\r\n+## Activate Windows Server 2016 ESUs by using a multiple activation key\r\n+\r\n+Use this method if you bought Windows Server 2016 ESUs through Commercial Licensing. Get the ESU MAK from the Microsoft 365 admin center, and then activate it online or offline by using [`Slmgr.vbs`](activation-slmgr-vbs-options).\r\n+\r\n+### Prerequisites\r\n+\r\n+Before you activate the ESU MAK, make sure that your server and account meet the following requirements:\r\n+\r\n+- Install the December 2026 servicing stack update (SSU) and December 2026 cumulative update, or later, on Windows Server 2016 Standard or Datacenter.\r\n+- Administrator privileges on the server.\r\n+- An ESU license that you or your organization bought through Commercial Licensing.\r\n+- The **Product keys reader** volume licensing role. The broader **VL Administrator** role also works, but use it only if you need its additional permissions.\r\n+- For online activation, the server needs internet access to Microsoft activation servers. For proxy and certificate revocation list (CRL) URL requirements, see [Configure the proxy server to exclude URLs for certificate revocation lists](/en-us/troubleshoot/windows-server/networking/windows-activation-validation-fails#method-3-configure-the-proxy-server-to-exclude-urls-for-certificate-revocation-lists).\r\n+\r\n+## Get the Windows Server 2016 ESU MAK\r\n+\r\n+If you purchased ESU licenses, you need to activate them on each Windows Server 2016 device by using a multiple activation key (MAK) that you get from the Microsoft 365 admin center.\r\n+\r\n+1. Sign in to the [Microsoft 365 admin center](https://admin.microsoft.com/).\r\n+2. Go to **Billing** &gt; **Your products**.\r\n+3. Select [**Volume licensing**](https://go.microsoft.com/fwlink/p/?linkid=2244144).\r\n+4. Select **View contracts**.\r\n+5. On the [Contracts](https://go.microsoft.com/fwlink/p/?linkid=2297440) page, find the License ID for the ESU licenses that you bought.\r\n+6. Select **More actions**.\r\n+7. Select **View product keys**.\r\n+8. Copy the Windows Server 2016 ESU MAK.\r\n+\r\n+If you can't find your MAK, [Contact volume licensing](/en-us/microsoft-365/commerce/licenses/contact-vl-support).\r\n+\r\n+For more information about the required roles and getting product keys, see [Find product keys for activating Extended Security Update licenses](/en-us/microsoft-365/commerce/product-keys-for-vl#find-product-keys-for-activating-extended-security-update-esu-licenses).\r\n+\r\n+## Select a Windows Server 2016 ESU activation ID\r\n+\r\n+Use the activation ID for the ESU year that you're activating:\r\n+\r\n+| ESU program | Activation ID |\r\n+| --- | --- |\r\n+| Server2016 ESU Year1 | `5e3e2365-8af0-4243-8b45-58f79a21fcd0` |\r\n+| Server2016 ESU Year2 | `e0d89b2c-d3a7-445b-b6d6-65d6c92fe1e4` |\r\n+| Server2016 ESU Year3 | `91bcac0a-d7d3-4d2b-bd0c-72fed675f01b` |\r\n+\r\n+## Install and activate the Windows Server 2016 ESU MAK\r\n+\r\n+Use `slmgr.vbs` to install and activate the ESU MAK. Online activation requires the server to have internet access and connect to Microsoft activation servers. If the server can't connect to the internet, use offline activation. Select the tab for the activation method that applies to your server.\r\n+\r\n+# [Online activation](#tab/online-activation)\r\n+Use online activation when the server can connect to Microsoft activation servers.\r\n+\r\n+In the following commands, replace `<ESU MAK>` with the ESU MAK from the Microsoft 365 admin center and `<Activation ID>` with the activation ID for the applicable ESU year. Remove the angle brackets.\r\n+\r\n+1. Open Command Prompt as an administrator.\r\n+2. Install the ESU MAK:\r\n+\r\n+    ```cmd\r\n+    slmgr.vbs /ipk <ESU MAK>\r\n+    ```\r\n+3. Verify that Windows Script Host reports a successful product key installation.\r\n+4. Activate the ESU key by using the applicable activation ID:\r\n+\r\n+    ```cmd\r\n+    slmgr.vbs /ato <Activation ID>\r\n+    ```\r\n+5. Verify that Windows Script Host reports successful product activation.\r\n+6. Show the license details:\r\n+\r\n+    ```cmd\r\n+    slmgr.vbs /dlv\r\n+    ```\r\n+7. Verify that the output shows the applicable ESU program name and a **License Status** of **Licensed**.\r\n+\r\n+# [Offline activation](#tab/offline-activation)\r\n+Use offline activation when the server can't connect to Microsoft activation servers.\r\n+\r\n+In the following commands, replace `<ESU MAK>` with the ESU MAK from the Microsoft 365 admin center, `<Activation ID>` with the activation ID for the applicable ESU year, and `<Confirmation ID>` with the confirmation ID that you get from the portal later in this procedure. Remove the angle brackets.\r\n+\r\n+1. Open Command Prompt as an administrator on the server.\r\n+2. Install the ESU MAK:\r\n+\r\n+    ```cmd\r\n+    slmgr.vbs /ipk <ESU MAK>\r\n+    ```\r\n+3. Verify that Windows Script Host reports a successful product key installation.\r\n+4. Show the license details to verify the product key installation:\r\n+\r\n+    ```cmd\r\n+    slmgr.vbs /dlv\r\n+    ```\r\n+5. Get the installation ID by using the applicable activation ID:\r\n+\r\n+    ```cmd\r\n+    slmgr.vbs /dti <Activation ID>\r\n+    ```\r\n+6. From a computer with internet access, open the [Microsoft Product Activation portal](https://aka.ms/aoh).\r\n+7. Enter the installation ID.\r\n+8. Follow the portal instructions to submit the installation ID.\r\n+9. Record the confirmation ID.\r\n+10. On the server, activate the ESU key. The confirmation ID must not contain spaces.\r\n+\r\n+    ```cmd\r\n+    slmgr.vbs /atp <Confirmation ID> <Activation ID>\r\n+    ```\r\n+11. Show the license details:\r\n+\r\n+    ```cmd\r\n+    slmgr.vbs /dlv\r\n+    ```\r\n+12. Verify that the output shows the applicable ESU program name and a **License Status** of **Licensed**.\r\n+\r\n+---\r\n+\r\n+The server has an active ESU license for the selected year when `slmgr.vbs /dlv` shows the ESU program and a license status of **Licensed**.\r\n+\r\n+### Activate large numbers of devices that don't have internet access\r\n+\r\n+Use Volume Activation Management Tool (VAMT) Proxy Activation to activate many devices that can't connect directly to the internet.\r\n+\r\n+1. Review [VAMT Proxy Activation](/en-us/windows/deployment/volume-activation/proxy-activation-vamt) to plan the activation process.\r\n+2. Install VAMT from the [latest Windows Assessment and Deployment Kit (ADK)](/en-us/windows-hardware/get-started/adk-install) on a computer that has internet access.\r\n+3. Install the [required VAMT update](https://www.microsoft.com/download/details.aspx?id=108634).\r\n+4. Use VAMT Proxy Activation to collect installation IDs from the devices.\r\n+5. Submit the installation IDs to Microsoft activation servers.\r\n+6. Use VAMT Proxy Activation to apply the confirmation IDs to the devices.\r\n+\r\n+If the MAK doesn't have enough remaining activations, [request an increase to MAK activation limits](/en-us/microsoft-365/commerce/licenses/product-keys-for-vl#request-an-increase-to-mak-activation-limits).\r\n+\r\n+### Adding activations to Windows Server 2016 ESU keys\r\n+\r\n+Reimaging a server can consume another activation for the same Windows Server 2016 ESU MAK. If reimaging or another redeployment scenario uses all available activations, [request an increase to MAK activation limits](/en-us/microsoft-365/commerce/licenses/product-keys-for-vl#request-an-increase-to-mak-activation-limits).\r\n+\r\n+::: zone-end\n\\ No newline at end of file\n",
+      "baseCommitSha": "319f06330abee5c51ba20ed0b762803a58b724c6",
+      "commitSha": "b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f",
+      "commitMessage": "Mirror Learn: 5 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 05:11:55 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-windows-server-2016",
+      "eventId": "windows-server-docs:b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f:added:WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md",
+      "firstSeenAt": "2026-12-18T08:29:03.384Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "New guidance for Windows Server 2016 Extended Security Updates",
+        "summary": "The documentation explains ESU eligibility and activation for Windows Server 2016 Standard and Datacenter servers through Azure VMs, Azure Arc, or Commercial Licensing MAK. It notes that support ends January 12, 2027, and ESUs can provide security updates for up to three years.",
+        "adminImpact": "Administrators can use the guidance to plan post-support coverage and select an ESU activation method; no immediate action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
   "modifiedFiles": [
     {
       "filename": "WindowsServerDocs/manage/windows-admin-center/deploy/install.md",
@@ -26,20 +53,160 @@
         "generatedBy": "openai",
         "model": "gpt-5.6-luna"
       }
+    },
+    {
+      "filename": "WindowsServerDocs/get-started/extended-security-updates-deploy.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "changes": 5,
+      "patch": "diff --git a/WindowsServerDocs/get-started/extended-security-updates-deploy.md b/WindowsServerDocs/get-started/extended-security-updates-deploy.md\nindex ce082d5..bf0c297 100644\n--- a/WindowsServerDocs/get-started/extended-security-updates-deploy.md\n+++ b/WindowsServerDocs/get-started/extended-security-updates-deploy.md\n@@ -15,8 +15,9 @@ ms.update-cycle: 365-days\n ms.topic: how-to\n author: robinharwood\n ms.author: roharwoo\n-ms.date: 2025-05-23T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ms.mktglfcycl: manage\n+ai-usage: ai-assisted\n document_id: 7dcff2c4-c085-edf7-3c48-5efb66b5e20f\n document_version_independent_id: df733284-d817-5fef-ccf3-861737734fdf\n original_content_git_url: https://github.com/MicrosoftDocs/windowsserverdocs-pr/blob/live/WindowsServerDocs/get-started/extended-security-updates-deploy.md\n@@ -38,6 +39,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/windowsserverd\n \n Extended Security Updates (ESU) for Windows Server include security updates and bulletins rated *critical* and *important*. Before using ESU, you should read [Extended Security Updates for Windows Server Overview](extended-security-updates-overview) to understand what ESUs are, how long they're available for, and what your options are.\r\n \r\n+Support for Windows Server 2012 and Windows Server 2012 R2 ended on October 10, 2023, and the three-year ESU period ended on October 13, 2026. This article documents the historical delivery options. For Windows Server 2016 guidance, see [Get Extended Security Updates for Windows Server 2016](extended-security-updates-windows-server-2016).\r\n+\r\n How you get ESUs depends on where your server is hosted. You can get access to ESUs through the following options.\r\n \r\n - **Azure virtual machines** - Applicable virtual machines (VMs) hosted in Azure are automatically enabled for ESUs and these updates are provided free of charge, there's no need to deploy a MAK key or take any other action. To learn more, see Extended Security Updates on Azure.\r\n",
+      "baseCommitSha": "319f06330abee5c51ba20ed0b762803a58b724c6",
+      "commitSha": "b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f",
+      "commitMessage": "Mirror Learn: 5 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 05:11:55 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/get-started/extended-security-updates-deploy.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
+      "eventId": "windows-server-docs:b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f:modified:WindowsServerDocs/get-started/extended-security-updates-deploy.md",
+      "firstSeenAt": "2026-12-18T08:29:03.382Z",
+      "englishSummary": {
+        "category": "Retirement",
+        "headline": "Windows Server 2012 ESU documentation reflects the end of the ESU period",
+        "summary": "The article now states that support ended October 10, 2023, and the three-year ESU period ended October 13, 2026. It identifies the delivery options as historical and links to Windows Server 2016 guidance.",
+        "adminImpact": "Administrators can use the updated dates and related guidance when reviewing coverage for these server versions.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "WindowsServerDocs/get-started/index.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "patch": "diff --git a/WindowsServerDocs/get-started/index.md b/WindowsServerDocs/get-started/index.md\nindex e8d629e..c5f9ae8 100644\n--- a/WindowsServerDocs/get-started/index.md\n+++ b/WindowsServerDocs/get-started/index.md\n@@ -99,6 +99,7 @@ Windows Server builds connected app, network, and web service infrastructure fro\n ### How-To Guide\r\n \r\n - [Connect Windows Server to Azure Arc](/en-us/azure/azure-arc/servers/onboard-windows-server?toc=/windows-server/get-started/toc.json&amp;bc=/windows-server/breadcrumbs/toc.json)\r\n-- [Get Extended Security Updates](extended-security-updates-deploy)\r\n+- [Get Extended Security Updates for Windows Server 2016](extended-security-updates-windows-server-2016)\r\n+- [Historical guidance for Extended Security Updates for Windows Server 2012 and Windows Server 2012 R2](extended-security-updates-deploy)\r\n - [Deliver Extended Security Updates with Azure Arc](/en-us/azure/azure-arc/servers/deliver-extended-security-updates?toc=/windows-server/get-started/toc.json&amp;bc=/windows-server/breadcrumbs/toc.json)\r\n - [Enable Hotpatch for Azure Arc-enabled servers](enable-hotpatch-azure-arc-enabled-servers)\n\\ No newline at end of file\n",
+      "baseCommitSha": "319f06330abee5c51ba20ed0b762803a58b724c6",
+      "commitSha": "b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f",
+      "commitMessage": "Mirror Learn: 5 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 05:11:55 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/get-started/index.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/get-started/index",
+      "eventId": "windows-server-docs:b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f:modified:WindowsServerDocs/get-started/index.md",
+      "firstSeenAt": "2026-12-18T08:29:03.391Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Extended Security Updates guidance is reorganized",
+        "summary": "The Get Started page now links separately to Extended Security Updates guidance for Windows Server 2016 and historical guidance for Windows Server 2012 and Windows Server 2012 R2.",
+        "adminImpact": "Administrators can use the link matching their Windows Server version to find the relevant guidance.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md b/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md\nindex acf7b6a..7ced0f0 100644\n--- a/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md\n+++ b/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md\n@@ -82,7 +82,7 @@ ML-DSA support requires minimum OS versions for both CA servers and clients.\n | Component | Minimum version |\r\n | --- | --- |\r\n | AD CS servers | Windows Server 2025 with the 2026-05 Security update ([KB5087539](https://support.microsoft.com/help/5087539)) or later installed. |\r\n-| Client | Windows 11, version 24H2 and version 25H2 with the 2025-10 non-security update ([KB5067036](https://support.microsoft.com/help/5067036)) or later installed. |\r\n+| Client | Windows 11, version 26H2; or Windows 11, versions 24H2 and 25H2 with the [2025-10 non-security update (KB5067036)](https://support.microsoft.com/help/5067036) or later. |\r\n \r\n Important\r\n \r\n",
+      "baseCommitSha": "319f06330abee5c51ba20ed0b762803a58b724c6",
+      "commitSha": "b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f",
+      "commitMessage": "Mirror Learn: 5 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 05:11:55 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview",
+      "eventId": "windows-server-docs:b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f:modified:WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md",
+      "firstSeenAt": "2026-12-18T08:29:03.401Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "ML-DSA documentation adds Windows 11 version 26H2",
+        "summary": "The client support entry now includes Windows 11 version 26H2. Windows 11 versions 24H2 and 25H2 still require the October 2025 non-security update, KB5067036, or later.",
+        "adminImpact": "Administrators can recognize Windows 11 version 26H2 as a supported client when planning or validating ML-DSA deployments.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "WindowsServerDocs/identity/ad-cs/post-quantum-cryptography-overview.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/WindowsServerDocs/identity/ad-cs/post-quantum-cryptography-overview.md b/WindowsServerDocs/identity/ad-cs/post-quantum-cryptography-overview.md\nindex 48eb02a..d04cb40 100644\n--- a/WindowsServerDocs/identity/ad-cs/post-quantum-cryptography-overview.md\n+++ b/WindowsServerDocs/identity/ad-cs/post-quantum-cryptography-overview.md\n@@ -69,6 +69,10 @@ AD CS adopts the post-quantum algorithms standardized by the National Institute\n \r\n Microsoft plans to extend support across all relevant AD CS role services, including the Certificate Enrollment Policy Web Service (CEP), Certificate Enrollment Web Service (CES), the Network Device Enrollment Service (NDES), and the Online Responder (OCSP).\r\n \r\n+Tip\r\n+\r\n+**Ready to get started with post-quantum certificates in AD CS?** Explore [ML-DSA support in AD CS](ml-dsa-overview) for supported scenarios and step-by-step guidance on configuring certification authorities, issuing ML-DSA certificates, and configuring Online Responders.\r\n+\r\n ## Platform requirements\r\n \r\n PQC support in AD CS depends on the following prerequisites. These requirements apply to all PQC algorithms as they become available.\r\n@@ -79,4 +83,4 @@ PQC support in AD CS depends on the following prerequisites. These requirements\n | Component | OS version |\r\n | --- | --- |\r\n | AD CS servers | Windows Server 2025 with the 2026-05 Security update ([KB5087539](https://support.microsoft.com/help/5087539)) or later installed. |\r\n-| Client | Windows 11, version 24H2 and version 25H2 with the 2025-10 non-security update ([KB5067036](https://support.microsoft.com/help/5067036)) or later installed. |\n\\ No newline at end of file\n+| Client | Windows 11, version 26H2; or Windows 11, versions 24H2 and 25H2 with the 2025-10 non-security update ([KB5067036](https://support.microsoft.com/help/5067036)) or later. |\n\\ No newline at end of file\n",
+      "baseCommitSha": "319f06330abee5c51ba20ed0b762803a58b724c6",
+      "commitSha": "b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f",
+      "commitMessage": "Mirror Learn: 5 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 05:11:55 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/identity/ad-cs/post-quantum-cryptography-overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/post-quantum-cryptography-overview",
+      "eventId": "windows-server-docs:b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f:modified:WindowsServerDocs/identity/ad-cs/post-quantum-cryptography-overview.md",
+      "firstSeenAt": "2026-12-18T08:29:03.406Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "AD CS documentation adds Windows 11 26H2 client support",
+        "summary": "The post-quantum cryptography overview now lists Windows 11 version 26H2 as a supported client and links to ML-DSA guidance covering supported scenarios and configuration steps.",
+        "adminImpact": "Use the updated client requirements and ML-DSA guidance when planning post-quantum certificate deployments. No administrator action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "WindowsServerDocs/security/tls/manage-tls.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/WindowsServerDocs/security/tls/manage-tls.md b/WindowsServerDocs/security/tls/manage-tls.md\nindex 72e7980..11f55b8 100644\n--- a/WindowsServerDocs/security/tls/manage-tls.md\n+++ b/WindowsServerDocs/security/tls/manage-tls.md\n@@ -39,7 +39,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/windowsserverd\n \n ## Configure TLS cipher suite order\r\n \r\n-A cipher suite is a set of cryptographic algorithms. Different Windows versions support different TLS cipher suites and priority order. See [Cipher Suites in TLS/SSL (Schannel SSP)](/en-us/windows/win32/secauthn/cipher-suites-in-schannel) for the default order supported by the Microsoft Schannel Provider in different Windows versions.\r\n+A cipher suite is a set of cryptographic algorithms. Different Windows versions support different TLS cipher suites and priority order. For the latest TLS supported groups, including post-quantum groups, in Windows 11, version 24H2 and later, and Windows Server 2025, see [TLS supported groups in Windows 11 version 24H2 and later, and Windows Server 2025](/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later). For other Windows versions, see [the default cipher suite order that the Microsoft Schannel Provider supports](/en-us/windows/win32/secauthn/cipher-suites-in-schannel).\r\n \r\n Note\r\n \r\n",
+      "baseCommitSha": "319f06330abee5c51ba20ed0b762803a58b724c6",
+      "commitSha": "b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f",
+      "commitMessage": "Mirror Learn: 5 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 05:11:55 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/security/tls/manage-tls.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/security/tls/manage-tls",
+      "eventId": "windows-server-docs:b2316c880d1fb871fd7e47dbd6c26b2f5fc1696f:modified:WindowsServerDocs/security/tls/manage-tls.md",
+      "firstSeenAt": "2026-12-18T08:29:03.412Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "TLS documentation adds supported-group guidance",
+        "summary": "The page now links to the latest TLS supported groups, including post-quantum groups, for Windows 11 version 24H2 and later and Windows Server 2025.",
+        "adminImpact": "Administrators configuring TLS on these versions can use the updated reference to identify supported groups.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
     }
   ],
   "deletedFiles": [],
   "messageCenterItems": [],
   "summary": {
-    "totalCommits": 1,
-    "totalFiles": 1,
+    "totalCommits": 2,
+    "totalFiles": 7,
     "authors": [
       "github-actions[bot]"
     ]
   },
   "englishSummary": {
-    "overview": "Today's report includes 0 new, 1 updated, and 0 removed Windows Server documentation files across 1 documentation area.",
+    "overview": "Today's report includes 1 new, 6 updated, and 0 removed Windows Server documentation files across 4 documentation areas.",
     "groups": [
+      {
+        "category": "Doc update",
+        "title": "Windows Server",
+        "summary": "The documentation explains ESU eligibility and activation for Windows Server 2016 Standard and Datacenter servers through Azure VMs, Azure Arc, or Commercial Licensing MAK. It notes that support ends January 12, 2027, and ESUs can provide security updates for up to three years. The article now states that support ended October 10, 2023, and the three-year ESU period ended October 13, 2026. It identifies the delivery options as historical and links to Windows Server 2016 guidance. The Get Started page now links separately to Extended Security Updates guidance for Windows Server 2016 and historical guidance for Windows Server 2012 and Windows Server 2012 R2.",
+        "sourceFiles": [
+          "WindowsServerDocs/get-started/extended-security-updates-windows-server-2016.md",
+          "WindowsServerDocs/get-started/extended-security-updates-deploy.md",
+          "WindowsServerDocs/get-started/index.md"
+        ]
+      },
       {
         "category": "Feature update",
         "title": "Management and Azure Arc",
@@ -47,13 +214,45 @@
         "sourceFiles": [
           "WindowsServerDocs/manage/windows-admin-center/deploy/install.md"
         ]
+      },
+      {
+        "category": "Feature update",
+        "title": "AD CS",
+        "summary": "The client support entry now includes Windows 11 version 26H2. Windows 11 versions 24H2 and 25H2 still require the October 2025 non-security update, KB5067036, or later. The post-quantum cryptography overview now lists Windows 11 version 26H2 as a supported client and links to ML-DSA guidance covering supported scenarios and configuration steps.",
+        "sourceFiles": [
+          "WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md",
+          "WindowsServerDocs/identity/ad-cs/post-quantum-cryptography-overview.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Security",
+        "summary": "The page now links to the latest TLS supported groups, including post-quantum groups, for Windows 11 version 24H2 and later and Windows Server 2025.",
+        "sourceFiles": [
+          "WindowsServerDocs/security/tls/manage-tls.md"
+        ]
       }
     ],
     "highlights": [
       {
+        "category": "Doc update",
+        "headline": "Windows Server",
+        "detail": "The documentation explains ESU eligibility and activation for Windows Server 2016 Standard and Datacenter servers through Azure VMs, Azure Arc, or Commercial Licensing MAK. It notes that support ends January 12, 2027, and ESUs can provide security updates for up to three years. The article now states that support ended October 10, 2023, and the three-year ESU period ended October 13, 2026. It identifies the delivery options as historical and links to Windows Server 2016 guidance. The Get Started page now links separately to Extended Security Updates guidance for Windows Server 2016 and historical guidance for Windows Server 2012 and Windows Server 2012 R2."
+      },
+      {
         "category": "Feature update",
         "headline": "Management and Azure Arc",
         "detail": "The installation documentation now requires Windows Server 2022 version 20348.4893 or later, replacing 20348.4294. Windows Server 2025 Standard and Datacenter remain supported."
+      },
+      {
+        "category": "Feature update",
+        "headline": "AD CS",
+        "detail": "The client support entry now includes Windows 11 version 26H2. Windows 11 versions 24H2 and 25H2 still require the October 2025 non-security update, KB5067036, or later. The post-quantum cryptography overview now lists Windows 11 version 26H2 as a supported client and links to ML-DSA guidance covering supported scenarios and configuration steps."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Security",
+        "detail": "The page now links to the latest TLS supported groups, including post-quantum groups, for Windows 11 version 24H2 and later and Windows Server 2025."
       }
     ],
     "generatedBy": "fallback"
