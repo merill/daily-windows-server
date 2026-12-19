@@ -639,6 +639,46 @@
         "outputTokens": 3129,
         "costUsd": 0.004121
       }
+    },
+    "2026-12-19": {
+      "headline": "Windows Server 2016 ESU guidance adds ClipESU event 135 and registry value 1",
+      "overview": "The most consequential update is revised Windows Server 2016 Extended Security Updates entitlement guidance: administrators should check event ID 135 in the ClipESU Admin log, confirm the state is `Entitled`, and verify that the registry value equals `1`. Windows Admin Center Virtualization Mode guidance also drops its preview label and expands troubleshooting coverage, while networking articles refresh the sample addresses and subnets used in PowerShell examples. The remaining edits are mainly terminology, table, screenshot-description, and animation-description maintenance.",
+      "adminImpact": "Use the new ClipESU log, entitlement-state, and registry checks when validating Windows Server 2016 ESU entitlement. Review the expanded Virtualization Mode issues and workarounds when onboarding resources or managing gateways, clusters, networking, CredSSP, and NAS access. When copying the revised networking examples, use their updated sample values; no broader configuration change is established by these documentation edits.",
+      "keyChanges": [
+        {
+          "title": "ESU entitlement validation now specifies three checks",
+          "detail": "The Windows Server 2016 ESU guidance directs administrators to check event ID 135 in the ClipESU Admin log, verify that the entitlement state is `Entitled`, and confirm that the registry value equals `1`.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-19-extended-security-updates-windows-server-2016-01"
+        },
+        {
+          "title": "Virtualization Mode troubleshooting drops the preview label and adds scenarios",
+          "detail": "The Windows Admin Center known-issues page no longer labels Virtualization Mode as preview. It adds coverage for cluster intents, gateway access, CredSSP, NAS permissions, gateway placement, IPv4-only resource discovery, and renamed clusters, and updates Network ATC workaround guidance.",
+          "product": "Management",
+          "sourceId": "doc-2026-12-19-known-issues-for-windows-admin-center-virtualization-mode-03"
+        },
+        {
+          "title": "Virtual gateway PowerShell examples adopt new route and peer addresses",
+          "detail": "The examples now use `192.0.2.1`, `198.51.100.1`, and `203.0.113.1` for route destinations and BGP peer addresses.",
+          "product": "Networking",
+          "sourceId": "doc-2026-12-19-add-a-virtual-gateway-to-a-tenant-virtual-network-04"
+        },
+        {
+          "title": "Tenant virtual network examples replace 24.30.x with 10.30.x subnets",
+          "detail": "Tables, PowerShell examples, and related text now use 10.30.x subnet examples instead of the previous 24.30.x values.",
+          "product": "Networking",
+          "sourceId": "doc-2026-12-19-create-delete-or-update-tenant-virtual-networks-05"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-19T02:29:12.511Z",
+      "usage": {
+        "inputTokens": 1939,
+        "outputTokens": 2612,
+        "costUsd": 0.003522
+      }
     }
   },
   "weeks": {
@@ -866,36 +906,36 @@
     },
     "2026-12-14": {
       "headline": "Windows Server 2016 ESU guidance sets January 12, 2027 support deadline",
-      "overview": "A new Windows Server 2016 Extended Security Updates guide explains eligibility for Standard and Datacenter servers, activation through Azure VMs, Azure Arc, or Commercial Licensing MAK, and security coverage for up to three years. Other consequential updates raise the Windows Admin Center installation floor for Windows Server 2022, document version 2611 capabilities, and replace exposed credential examples with secure prompts. Most remaining edits involve metadata, formatting, examples, screenshots, and accessibility improvements.",
-      "adminImpact": "Use the ESU guidance to plan post-support coverage and select an activation route before January 12, 2027. Verify Windows Server 2022 systems meet build 20348.4893 or later before installing Windows Admin Center, review the version 2611 release information when evaluating its capabilities, and use the updated secure-prompt and least-privilege account procedures when copying administrative examples.",
+      "overview": "The week’s most consequential updates were operational: new Windows Server 2016 Extended Security Updates guidance defines coverage and activation options ahead of the January 12, 2027 support end, while companion guidance adds precise entitlement checks. Windows Admin Center material now lists version 2611 capabilities and a newer Windows Server 2022 installation baseline. Most other changes were documentation cleanup, example refreshes, and security-oriented procedure improvements.",
+      "adminImpact": "Plan post-support coverage for Windows Server 2016 and select an ESU activation route. Validate entitlements using the specified log, state, and registry checks. Before installing Windows Admin Center, verify Windows Server 2022 build 20348.4893 or later; Windows Server 2025 Standard and Datacenter remain supported. For AD FS and Microsoft Entra MFA configuration, use dedicated least-privilege administrative accounts and remove or deactivate elevated access afterward.",
       "keyChanges": [
         {
-          "title": "Windows Server 2016 ESU guidance details three activation paths",
-          "detail": "The new guidance covers ESU eligibility and activation for Windows Server 2016 Standard and Datacenter through Azure VMs, Azure Arc, or Commercial Licensing MAK. It states that support ends January 12, 2027, and ESUs can provide security updates for up to three years.",
+          "title": "Windows Server 2016 ESU guidance defines three activation routes",
+          "detail": "The new guidance covers Standard and Datacenter servers and names Azure VMs, Azure Arc, and Commercial Licensing MAK as activation options. It says support ends January 12, 2027, and ESUs can provide security updates for up to three years, giving administrators a concrete post-support planning path.",
           "product": "Windows Server",
           "sourceId": "doc-2026-12-18-get-windows-server-2016-extended-security-updates-01"
         },
         {
-          "title": "Windows Admin Center raises the Windows Server 2022 install minimum",
-          "detail": "The installation guidance replaces the previous Windows Server 2022 minimum of version 20348.4294 with 20348.4893 or later. Windows Server 2025 Standard and Datacenter remain supported, so target systems should be checked before deployment.",
-          "product": "Management",
-          "sourceId": "doc-2026-12-18-install-02"
+          "title": "ESU entitlement validation now specifies the exact checks",
+          "detail": "For Windows Server 2016 ESU validation, the updated guidance directs administrators to event ID 135 in the ClipESU Admin log, verify that the entitlement state is `Entitled`, and confirm that the registry value equals `1`.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-19-extended-security-updates-windows-server-2016-01"
         },
         {
-          "title": "Windows Admin Center release history now lists version 2611 capabilities",
-          "detail": "The release history identifies version 2611 as the latest release and describes Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes. Administrators can review the entry when evaluating the release.",
+          "title": "Windows Admin Center 2611 is listed with virtualization and installer changes",
+          "detail": "The release history lists version 2611 as the latest release and identifies Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
           "product": "Management",
           "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
         },
         {
-          "title": "Software Inventory Logging examples move credentials into secure prompts",
-          "detail": "The examples replace plaintext credential and certificate-password commands with Get-Credential and Read-Host -AsSecureString, while refreshing sample certificate thumbprints. Administrators copying the commands will enter credentials interactively rather than embedding them in the command line.",
-          "product": "Administration",
-          "sourceId": "doc-2026-12-16-software-inventory-logging-aggregator-01"
+          "title": "Windows Admin Center guidance now lists a newer Server 2022 baseline",
+          "detail": "The installation guidance replaces Windows Server 2022 version 20348.4294 with version 20348.4893 as the minimum listed requirement. Windows Server 2025 Standard and Datacenter remain supported.",
+          "product": "Management",
+          "sourceId": "doc-2026-12-18-install-02"
         },
         {
-          "title": "AD FS MFA guidance adds dedicated, least-privilege account handling",
-          "detail": "The configuration procedure now recommends dedicated administrative accounts, granting only the access required during setup, then removing or deactivating that access afterward. The sample MFA email address was also replaced with a generic address.",
+          "title": "AD FS and Microsoft Entra MFA setup now emphasizes temporary least privilege",
+          "detail": "The procedure recommends dedicated administrative accounts, granting only the access required during configuration, and removing or deactivating that access afterward. The sample MFA email address was also replaced with a generic address.",
           "product": "AD FS",
           "sourceId": "doc-2026-12-16-configure-ad-fs-and-microsoft-entra-multifactor-authentication-18"
         }
@@ -903,11 +943,11 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-18T08:29:17.128Z",
+      "generatedAt": "2026-12-19T02:29:12.511Z",
       "usage": {
-        "inputTokens": 7499,
-        "outputTokens": 4069,
-        "costUsd": 0.006383
+        "inputTokens": 8472,
+        "outputTokens": 5331,
+        "costUsd": 0.008092
       }
     }
   },
@@ -959,65 +999,59 @@
       }
     },
     "2026-12": {
-      "headline": "Windows Server 2016 ESU playbook maps coverage before the 2027 cutoff",
-      "overview": "December’s substantive Windows Server movement centered on lifecycle and hotpatch servicing. A new Windows Server 2016 ESU guide covers Standard and Datacenter eligibility, activation through Azure VMs, Azure Arc, or Commercial Licensing MAK, and up to three years of security updates. The supplied evidence has a one-day date difference: that guide says support ends January 12, 2027, while a 30-day reminder says all editions leave extended support January 13 and that January 2027’s security update is the last. Windows Server 2025 received a targeted out-of-band hotpatch remediation for a CVE fix that failed to apply after KB5134137, alongside a separate SMI-S exception notice. Windows Admin Center also added detailed Virtualization Mode operating guidance. Most other updates were metadata, formatting, screenshots, or example maintenance, with secure credential prompts and a changed Hotpatch Azure Edition value as notable exceptions.",
-      "adminImpact": "Server 2016 operators should plan post-support coverage using one of the documented ESU routes and reconcile the January 12/January 13 wording in their planning. For Server 2025, systems without manually enabled SMI-S can continue deploying KB5134633 through the existing process without a restart; manually enabled SMI-S requires the special handling identified in the notice. Administrators should also check whether KB5134137 is present when assessing the limited cohort affected by the failed CVE fix. Windows Admin Center Virtualization Mode deployments should account for the documented domain, trust, role, and managed-host permission prerequisites. When copying revised examples, use the secure credential prompts and placeholders now shown.",
+      "headline": "Windows Server 2025 hotpatch fix and Server 2016 ESU guidance define December",
+      "overview": "December’s consequential Windows Server changes centered on servicing and lifecycle management. A targeted Windows Server 2025 out-of-band hotpatch addresses a security fix that failed to apply on a subset of devices, while new Windows Server 2016 ESU material adds activation and entitlement procedures. A separate Azure Edition hotpatch article changes the documented Value to 0x2000, and Windows Admin Center’s release history now lists version 2611 with Virtualization Mode. Much of the remaining activity was lower-impact maintenance involving metadata, screenshots, sample data, and command formatting, alongside smaller security and credential-handling updates.",
+      "adminImpact": "Identify Windows Server 2025 hotpatch devices that installed KB5134137 and assess the released out-of-band remediation. Systems without manually enabled SMI-S can continue deploying KB5134633 through the existing process without a restart; manually enabled SMI-S is the exception flagged for action. For Windows Server 2016, select an ESU activation route and validate entitlement with Event ID 135 in the ClipESU Admin log, state `Entitled`, and registry value `1`. The ESU article gives January 12, 2027 as the support end, while a separate reminder gives January 13, so confirm the applicable cutoff. Review the updated `0x2000` Hotpatch Azure Edition value and Windows Admin Center 2611 guidance before using those procedures.",
       "keyChanges": [
         {
-          "title": "Windows Server 2016 ESU guidance maps three activation routes",
-          "detail": "The new guide covers ESU eligibility for Standard and Datacenter servers, activation through Azure VMs, Azure Arc, or Commercial Licensing MAK, and coverage for up to three years. It states that support ends January 12, 2027.",
-          "product": "Windows Server",
-          "sourceId": "doc-2026-12-18-get-windows-server-2016-extended-security-updates-01"
-        },
-        {
-          "title": "Windows Server 2025 receives a targeted out-of-band hotpatch fix",
-          "detail": "Microsoft released an out-of-band hotpatch update for a limited set of hotpatch-enabled devices. The issue affected devices that installed October 2026 out-of-band KB5134137 and prevented the December hotpatch security fix for CVE-2026-122215 from applying.",
+          "title": "Windows Server 2025 receives a targeted out-of-band hotpatch repair",
+          "detail": "Microsoft released an out-of-band hotpatch for a limited set of hotpatch-enabled devices where the December 2026 security fix for CVE-2026-122215 failed to apply after those devices installed October’s out-of-band update KB5134137.",
           "product": "Windows Server",
           "sourceId": "MC1585009"
         },
         {
-          "title": "Windows Server 2025 notice isolates manually enabled SMI-S",
-          "detail": "Most hotpatch-enrolled devices need no action. Systems without manually enabled SMI-S can continue deploying December hotpatch KB5134633 through the existing process without a restart, while manually enabled SMI-S requires the special handling identified by Microsoft.",
+          "title": "Windows Server 2016 ESU guidance defines three activation routes",
+          "detail": "The new guidance covers ESU eligibility and activation for Standard and Datacenter servers through Azure VMs, Azure Arc, or Commercial Licensing MAK. It says ESUs can provide security updates for up to three years and gives January 12, 2027 as the support end.",
           "product": "Windows Server",
-          "sourceId": "MC1584388"
+          "sourceId": "doc-2026-12-18-get-windows-server-2016-extended-security-updates-01"
         },
         {
-          "title": "Windows Admin Center Virtualization Mode guidance spells out RBAC prerequisites",
-          "detail": "The new article documents gateway Windows authentication, Virtualization Mode role assignments, gateway trust, and managed-host permissions. Role assignment requires a domain-joined gateway and uses Active Directory users and groups.",
-          "product": "Management",
-          "sourceId": "doc-2026-12-04-windows-admin-center-virtualization-mode-rbac-06"
+          "title": "Server 2016 ESU validation now specifies exact entitlement checks",
+          "detail": "The updated guidance directs administrators to check Event ID 135 in the ClipESU Admin log, confirm that the entitlement state is `Entitled`, and verify that the registry value equals `1`.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-19-extended-security-updates-windows-server-2016-01"
         },
         {
-          "title": "Hotpatch Azure Edition guidance now specifies Value 0x2000",
-          "detail": "The page changes the documented `Value` from `0x1000` to `0x2000` and updates its date and ontology references. Administrators following the guidance should review the revised value; the change record specifies no separate required action.",
+          "title": "Hotpatch Azure Edition guidance changes the documented Value to 0x2000",
+          "detail": "The Enable Hotpatch Azure Edition page changes the documented `Value` from `0x1000` to `0x2000`, updates its date, and replaces ontology references.",
           "product": "Windows Server",
           "sourceId": "doc-2026-12-04-enable-hotpatch-azure-edition-07"
+        },
+        {
+          "title": "Windows Admin Center release history now lists version 2611 capabilities",
+          "detail": "The release history identifies version 2611 as the latest release and lists Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
+          "product": "Management",
+          "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-18T08:29:17.128Z",
+      "generatedAt": "2026-12-19T02:29:12.511Z",
       "usage": {
-        "inputTokens": 6517,
-        "outputTokens": 10130,
-        "costUsd": 0.013459
+        "inputTokens": 6555,
+        "outputTokens": 10912,
+        "costUsd": 0.014405
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-18T08:29:17.128Z",
+  "generatedAt": "2026-12-19T02:29:12.511Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-13": {
-      "inputTokens": 4977,
-      "outputTokens": 5856,
-      "requests": 3,
-      "costUsd": 0.008023
-    },
     "2026-11-14": {
       "inputTokens": 6896,
       "outputTokens": 13834,
@@ -1101,18 +1135,24 @@
       "outputTokens": 30589,
       "requests": 6,
       "costUsd": 0.042722
+    },
+    "2026-12-19": {
+      "inputTokens": 16966,
+      "outputTokens": 18855,
+      "requests": 3,
+      "costUsd": 0.026019
     }
   },
   "lastRun": {
-    "inputTokens": 15846,
-    "outputTokens": 17328,
+    "inputTokens": 16966,
+    "outputTokens": 18855,
     "requests": 3,
-    "costUsd": 0.023963
+    "costUsd": 0.026019
   },
   "totalUsage": {
-    "inputTokens": 313912,
-    "outputTokens": 247333,
-    "requests": 66,
-    "costUsd": 0.359582
+    "inputTokens": 330878,
+    "outputTokens": 266188,
+    "requests": 69,
+    "costUsd": 0.385601
   }
 }
