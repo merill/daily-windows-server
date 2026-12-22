@@ -679,6 +679,52 @@
         "outputTokens": 2612,
         "costUsd": 0.003522
       }
+    },
+    "2026-12-22": {
+      "headline": "Packet Monitor guidance sharpens server setup, credentials, and capture filters",
+      "overview": "The period was dominated by documentation refinements rather than product or policy changes. The most consequential update improves the Windows Admin Center Packet Monitor extension guide with clearer server-addition, credential-entry, and packet-filtering instructions. AD FS claim-rule procedures also received revised UI wording and screenshots, while OSConfig pages now use fuller Learn links.",
+      "adminImpact": "Administrators using the Packet Monitor Windows Admin Center extension should find setup and troubleshooting steps easier to follow. AD FS administrators will encounter clearer navigation language and refreshed screenshots when creating claims rules. The OSConfig URL corrections require no operational change or administrator action.",
+      "keyChanges": [
+        {
+          "title": "Packet Monitor setup and filtering guidance was clarified",
+          "detail": "The Windows Admin Center Packet Monitor extension guide now gives clearer instructions for adding servers and entering credentials, refines packet-capture filtering guidance, updates links, and provides more descriptive screenshot text.",
+          "product": "Networking",
+          "sourceId": "doc-2026-12-22-pktmon-wac-extension-03"
+        },
+        {
+          "title": "AD FS custom-claim procedure received refreshed UI guidance",
+          "detail": "The custom-rule procedure now uses updated navigation wording and refreshed screenshot descriptions and image references, making the steps for creating custom claim rules clearer to follow.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-22-create-a-rule-to-send-claims-using-a-custom-rule-01"
+        },
+        {
+          "title": "AD FS group-membership claim steps now use revised UI actions",
+          "detail": "The procedure now tells administrators to “select” items and “Open the shortcut menu,” alongside refreshed screenshot descriptions and references for creating group-membership claims.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-22-create-a-rule-to-send-group-membership-as-a-claim-02"
+        },
+        {
+          "title": "OSConfig security-baseline guidance now uses a full localized URL",
+          "detail": "The security-baseline article replaced its OSConfig overview link with the full localized URL, allowing administrators to follow the corrected link without changing their configuration.",
+          "product": "Security",
+          "sourceId": "doc-2026-12-22-osconfig-how-to-configure-security-baselines-05"
+        },
+        {
+          "title": "OSConfig App Control guidance now links directly to module-install instructions",
+          "detail": "The App Control for Business article now uses the full Learn URL for instructions on installing the OSConfig PowerShell module; no operational change is indicated.",
+          "product": "Security",
+          "sourceId": "doc-2026-12-22-osconfig-how-to-configure-app-control-for-business-04"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-22T02:30:23.428Z",
+      "usage": {
+        "inputTokens": 1487,
+        "outputTokens": 1562,
+        "costUsd": 0.002172
+      }
     }
   },
   "weeks": {
@@ -949,6 +995,52 @@
         "outputTokens": 5331,
         "costUsd": 0.008092
       }
+    },
+    "2026-12-21": {
+      "headline": "PacketMon guidance clarifies Windows Admin Center setup, filtering, and credentials",
+      "overview": "The week brought five documentation updates, led by clearer PacketMon Windows Admin Center setup and packet-capture filtering instructions. AD FS claim-rule procedures received revised UI wording and screenshot references, while OSConfig pages updated links for the overview and PowerShell module installation. The changes are documentation-maintenance updates focused on clearer operator guidance.",
+      "adminImpact": "Administrators using the PacketMon Windows Admin Center extension or AD FS claim-rule procedures should follow the revised navigation, UI labels, setup steps, and filtering guidance. OSConfig users can use the updated links; no operational change or required action is indicated for those link updates.",
+      "keyChanges": [
+        {
+          "title": "PacketMon WAC guidance now covers setup and filtering more clearly",
+          "detail": "The guide adds clearer instructions for adding servers and entering credentials, refines packet-capture filtering guidance, updates links, and adds more descriptive screenshot text for PacketMon workflows.",
+          "product": "Networking",
+          "sourceId": "doc-2026-12-22-pktmon-wac-extension-03"
+        },
+        {
+          "title": "AD FS custom claim-rule procedure refreshes navigation and visual guidance",
+          "detail": "The procedure now uses updated navigation wording and refreshed screenshot descriptions and image references for creating custom claim rules.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-22-create-a-rule-to-send-claims-using-a-custom-rule-01"
+        },
+        {
+          "title": "AD FS group-membership claim steps adopt revised UI actions",
+          "detail": "The procedure now uses revised actions such as “select” and “Open the shortcut menu,” alongside refreshed screenshot descriptions and references.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-22-create-a-rule-to-send-group-membership-as-a-claim-02"
+        },
+        {
+          "title": "OSConfig security-baseline guidance now uses a full localized overview URL",
+          "detail": "The security-baseline page replaced its OSConfig overview link with the full localized URL, giving administrators a direct route to the referenced overview.",
+          "product": "Security",
+          "sourceId": "doc-2026-12-22-osconfig-how-to-configure-security-baselines-05"
+        },
+        {
+          "title": "App Control for Business guidance updates its OSConfig module link",
+          "detail": "The page now uses the full Learn URL for instructions on installing the OSConfig PowerShell module.",
+          "product": "Security",
+          "sourceId": "doc-2026-12-22-osconfig-how-to-configure-app-control-for-business-04"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-22T02:30:23.428Z",
+      "usage": {
+        "inputTokens": 1276,
+        "outputTokens": 1484,
+        "costUsd": 0.002036
+      }
     }
   },
   "months": {
@@ -999,65 +1091,59 @@
       }
     },
     "2026-12": {
-      "headline": "Windows Server 2025 hotpatch fix and Server 2016 ESU guidance define December",
-      "overview": "December’s consequential Windows Server changes centered on servicing and lifecycle management. A targeted Windows Server 2025 out-of-band hotpatch addresses a security fix that failed to apply on a subset of devices, while new Windows Server 2016 ESU material adds activation and entitlement procedures. A separate Azure Edition hotpatch article changes the documented Value to 0x2000, and Windows Admin Center’s release history now lists version 2611 with Virtualization Mode. Much of the remaining activity was lower-impact maintenance involving metadata, screenshots, sample data, and command formatting, alongside smaller security and credential-handling updates.",
-      "adminImpact": "Identify Windows Server 2025 hotpatch devices that installed KB5134137 and assess the released out-of-band remediation. Systems without manually enabled SMI-S can continue deploying KB5134633 through the existing process without a restart; manually enabled SMI-S is the exception flagged for action. For Windows Server 2016, select an ESU activation route and validate entitlement with Event ID 135 in the ClipESU Admin log, state `Entitled`, and registry value `1`. The ESU article gives January 12, 2027 as the support end, while a separate reminder gives January 13, so confirm the applicable cutoff. Review the updated `0x2000` Hotpatch Azure Edition value and Windows Admin Center 2611 guidance before using those procedures.",
+      "headline": "Three ESU activation routes shape Windows Server 2016 post-support planning",
+      "overview": "December’s main administrator story was the Windows Server 2016 servicing transition: new ESU guidance documents activation through Azure VMs, Azure Arc, or Commercial Licensing MAK, with coverage available for up to three years. Windows Server 2025 received targeted out-of-band hotpatch remediation, while Windows Admin Center Virtualization Mode guidance dropped the preview label and added deployment caveats. The supplied lifecycle notices use different dates—the ESU page says January 12, 2027, while the 30-day reminder says January 13, 2027 and identifies the January security update as the last under extended support. Outside these items, most changes were documentation maintenance, examples, accessibility, links, or metadata; one notable procedure change records the Hotpatch Azure Edition value as 0x2000 instead of 0x1000.",
+      "adminImpact": "Inventory Windows Server 2016 systems and select an ESU activation route, then resolve the January 12/13 date difference in servicing and compliance schedules. Validate ESU entitlement using event ID 135 in the ClipESU Admin log, the `Entitled` state, and a registry value of `1`. For Windows Server 2025, identify hotpatch-enabled devices that installed KB5134137 and assess the out-of-band remediation. Devices without manually enabled SMI-S can continue deploying KB5134633 through the existing process without a restart; manually enabled SMI-S systems require the special handling described in the notice. Before using Windows Admin Center Virtualization Mode, review the added gateway, networking, cluster, and credential issues. Review local copies of the Hotpatch Azure Edition procedure and ‎",
       "keyChanges": [
         {
-          "title": "Windows Server 2025 receives a targeted out-of-band hotpatch repair",
-          "detail": "Microsoft released an out-of-band hotpatch for a limited set of hotpatch-enabled devices where the December 2026 security fix for CVE-2026-122215 failed to apply after those devices installed October’s out-of-band update KB5134137.",
-          "product": "Windows Server",
-          "sourceId": "MC1585009"
-        },
-        {
-          "title": "Windows Server 2016 ESU guidance defines three activation routes",
-          "detail": "The new guidance covers ESU eligibility and activation for Standard and Datacenter servers through Azure VMs, Azure Arc, or Commercial Licensing MAK. It says ESUs can provide security updates for up to three years and gives January 12, 2027 as the support end.",
-          "product": "Windows Server",
+          "title": "New guidance maps Server 2016 ESU eligibility and activation",
+          "detail": "The new guidance covers Windows Server 2016 Standard and Datacenter eligibility and activation through Azure VMs, Azure Arc, or Commercial Licensing MAK. It states that support ends January 12, 2027, and that ESUs can provide security updates for up to three years.",
+          "product": "Windows Server 2016 Extended Security Updates",
           "sourceId": "doc-2026-12-18-get-windows-server-2016-extended-security-updates-01"
         },
         {
-          "title": "Server 2016 ESU validation now specifies exact entitlement checks",
-          "detail": "The updated guidance directs administrators to check Event ID 135 in the ClipESU Admin log, confirm that the entitlement state is `Entitled`, and verify that the registry value equals `1`.",
-          "product": "Windows Server",
-          "sourceId": "doc-2026-12-19-extended-security-updates-windows-server-2016-01"
+          "title": "Support reminder names January 13 as the extended-support endpoint",
+          "detail": "The 30-day notice says all Windows Server 2016 editions reach the end of extended support on January 13, 2027. It also says the January 2027 Windows security update will be the last update provided during extended support.",
+          "product": "Windows Server 2016",
+          "sourceId": "MC1588463"
         },
         {
-          "title": "Hotpatch Azure Edition guidance changes the documented Value to 0x2000",
-          "detail": "The Enable Hotpatch Azure Edition page changes the documented `Value` from `0x1000` to `0x2000`, updates its date, and replaces ontology references.",
-          "product": "Windows Server",
+          "title": "Out-of-band hotpatch targets Server 2025 devices that missed remediation",
+          "detail": "The update addresses a limited set of hotpatch-enabled devices where the December security fix for CVE-2026-122215 failed to apply after installation of the October 2026 out-of-band update, KB5134137.",
+          "product": "Windows Server 2025 Hotpatch",
+          "sourceId": "MC1585009"
+        },
+        {
+          "title": "Virtualization Mode guidance drops preview wording and adds caveats",
+          "detail": "The known-issues page no longer labels Virtualization Mode as preview and adds issues involving cluster intents, gateway access and placement, CredSSP, NAS permissions, IPv4-only resource discovery, and renamed clusters. Network ATC workaround guidance was also updated.",
+          "product": "Windows Admin Center Virtualization Mode",
+          "sourceId": "doc-2026-12-19-known-issues-for-windows-admin-center-virtualization-mode-03"
+        },
+        {
+          "title": "Hotpatch Azure Edition instructions change the documented value to 0x2000",
+          "detail": "The Enable Hotpatch Azure Edition article changes its documented Value from `0x1000` to `0x2000`, alongside an updated date and revised ontology references.",
+          "product": "Windows Server Hotpatch Azure Edition",
           "sourceId": "doc-2026-12-04-enable-hotpatch-azure-edition-07"
-        },
-        {
-          "title": "Windows Admin Center release history now lists version 2611 capabilities",
-          "detail": "The release history identifies version 2611 as the latest release and lists Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
-          "product": "Management",
-          "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-19T02:29:12.511Z",
+      "generatedAt": "2026-12-22T02:30:23.428Z",
       "usage": {
-        "inputTokens": 6555,
-        "outputTokens": 10912,
-        "costUsd": 0.014405
+        "inputTokens": 6689,
+        "outputTokens": 16150,
+        "costUsd": 0.020718
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-19T02:29:12.511Z",
+  "generatedAt": "2026-12-22T02:30:23.428Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-14": {
-      "inputTokens": 6896,
-      "outputTokens": 13834,
-      "requests": 3,
-      "costUsd": 0.01798
-    },
     "2026-11-17": {
       "inputTokens": 13739,
       "outputTokens": 10869,
@@ -1141,18 +1227,24 @@
       "outputTokens": 18855,
       "requests": 3,
       "costUsd": 0.026019
+    },
+    "2026-12-22": {
+      "inputTokens": 16141,
+      "outputTokens": 31196,
+      "requests": 4,
+      "costUsd": 0.040663
     }
   },
   "lastRun": {
-    "inputTokens": 16966,
-    "outputTokens": 18855,
-    "requests": 3,
-    "costUsd": 0.026019
+    "inputTokens": 16141,
+    "outputTokens": 31196,
+    "requests": 4,
+    "costUsd": 0.040663
   },
   "totalUsage": {
-    "inputTokens": 330878,
-    "outputTokens": 266188,
-    "requests": 69,
-    "costUsd": 0.385601
+    "inputTokens": 347019,
+    "outputTokens": 297384,
+    "requests": 73,
+    "costUsd": 0.426264
   }
 }
