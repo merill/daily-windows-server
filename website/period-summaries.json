@@ -727,43 +727,43 @@
       }
     },
     "2026-12-29": {
-      "headline": "Azure Local deployment updates its VHDX download link while AD FS tooling guidance remains",
-      "overview": "This was a low-impact documentation pass. The concrete administrator-facing change is in the Network Controller failover-clustering article, where optional VM deployment instructions now use the “Download Azure Local software” link for obtaining the Azure Local VHDX image. Other edits remove warning or note formatting while preserving the documented Storage Replica behavior, AD FS tooling requirement, and idpinitiatedsignon procedure.",
-      "adminImpact": "Administrators following the optional Network Controller VM deployment instructions should use the updated Azure Local software link. Continue using ADFSToolbox 1.0.13 with AD FS 2.1 or lower, and account for Storage Replica destination volumes, drive letters, and mount points being dismounted. The formatting changes require no action.",
+      "headline": "Windows Server 2025 guidance flags PowerShell migration and 2028 UEFI requirements",
+      "overview": "The most consequential update clarifies the Windows Server 2025 planning path: PowerShell 5.1 remains supported until removal, while legacy BIOS boot components and installation media will be removed starting with Windows Server 2028, requiring UEFI. The remaining updates are mainly documentation presentation and link maintenance, with one useful AD FS version prerequisite reiterated.",
+      "adminImpact": "Begin testing scripts, modules, and workflows with PowerShell 7, and inventory BIOS-based systems, virtual machines, and installation media ahead of the Windows Server 2028 UEFI requirement. Continue using the specified AD FS tool version where applicable; follow the refreshed Azure Local download link for optional Network Controller VM deployments.",
       "keyChanges": [
         {
-          "title": "Network Controller deployment points to a revised Azure Local download link",
-          "detail": "The optional VM deployment instructions now use the link titled “Download Azure Local software” to obtain the Azure Local VHDX image.",
-          "product": "Networking",
-          "sourceId": "doc-2026-12-29-deploy-network-controller-failover-clustering-03"
+          "title": "Windows Server 2028 guidance establishes the UEFI migration path",
+          "detail": "The Windows Server 2025 article now states that Windows PowerShell 5.1 remains supported until removal, and that legacy BIOS boot components and installation media will be removed starting with Windows Server 2028, requiring UEFI.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-29-windows-server-2025-05"
         },
         {
-          "title": "AD FS 2.1 retains its ADFSToolbox 1.0.13 requirement",
-          "detail": "The warning callout was removed, but the guidance remains: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13 because newer versions are unsupported.",
+          "title": "AD FS 2.1 and earlier require ADFSToolbox 1.0.13",
+          "detail": "The warning callout was removed, but the guidance remains specific: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13 because newer versions are unsupported.",
           "product": "AD FS",
           "sourceId": "doc-2026-12-29-ad-fs-diagnostics-analyzer-02"
         },
         {
-          "title": "Storage Replica guidance states destination dismount behavior directly",
-          "detail": "Note formatting was removed from the statement that Storage Replica dismounts destination volumes, their drive letters, and mount points; the documented behavior is unchanged.",
-          "product": "Storage",
-          "sourceId": "doc-2026-12-29-server-to-server-storage-replication-04"
+          "title": "Network Controller deployment points to the updated Azure Local download",
+          "detail": "The optional VM deployment instructions now use a link titled “Download Azure Local software” to obtain the Azure Local VHDX image.",
+          "product": "Networking",
+          "sourceId": "doc-2026-12-29-deploy-network-controller-failover-clustering-03"
         },
         {
-          "title": "AD FS sign-in page instructions lose NOTE formatting",
-          "detail": "The NOTE formatting was removed from the instruction to enable the AD FS idpinitiatedsignon page. The command and accompanying guidance remain unchanged.",
-          "product": "AD FS",
-          "sourceId": "doc-2026-12-29-azure-ux-web-theme-in-ad-fs-01"
+          "title": "Storage Replica documentation retains its destination-volume warning",
+          "detail": "Removing note formatting did not change the documented behavior: Storage Replica dismounts destination volumes, their drive letters, and mount points.",
+          "product": "Storage",
+          "sourceId": "doc-2026-12-29-server-to-server-storage-replication-04"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-29T02:41:25.425Z",
+      "generatedAt": "2026-12-29T08:30:31.645Z",
       "usage": {
-        "inputTokens": 1404,
-        "outputTokens": 1688,
-        "costUsd": 0.002306
+        "inputTokens": 1552,
+        "outputTokens": 2260,
+        "costUsd": 0.003022
       }
     }
   },
@@ -1083,19 +1083,31 @@
       }
     },
     "2026-12-28": {
-      "headline": "Network Controller deployment points to Azure Local software; AD FS keeps 1.0.13 requirement",
-      "overview": "This was a quiet documentation week. The meaningful administrator-facing update is a new Azure Local software download link in Network Controller failover-clustering instructions. AD FS guidance still requires ADFSToolbox 1.0.13 for AD FS 2.1 or lower, while other edits mainly removed callout formatting without changing documented behavior.",
-      "adminImpact": "Use the updated Azure Local software link when following the optional Network Controller VM deployment procedure. Continue using ADFSToolbox 1.0.13 with AD FS 2.1 or lower; newer versions remain unsupported. No action is indicated for the formatting-only edits.",
+      "headline": "Windows Server 2028 will require UEFI after legacy BIOS components are removed",
+      "overview": "The clearest administrator-facing change is a forward compatibility deadline: the Windows Server 2025 article now says legacy BIOS boot components and installation media will be removed starting with Windows Server 2028, requiring UEFI. It also states that Windows PowerShell 5.1 remains supported until removal. The rest of the period is mainly maintenance: Network Controller deployment now points to an updated Azure Local software download link, while Storage Replica and AD FS guidance remains unchanged after formatting edits.",
+      "adminImpact": "Review systems, installation media, and virtual machines using legacy BIOS and prepare them for UEFI. Test scripts, modules, and workflows with PowerShell 7 while PowerShell 5.1 remains supported until removal. Use the updated Azure Local software link when following the optional Network Controller VM deployment instructions. Continue accounting for Storage Replica destination dismounts and use ADFSToolbox 1.0.13 with AD FS 2.1 or lower. No action is required for the removed AD FS note and warning formatting.",
       "keyChanges": [
         {
-          "title": "Network Controller deployment uses an updated Azure Local download link",
-          "detail": "The optional VM deployment instructions now link to “Download Azure Local software” to obtain the Azure Local VHDX image. Administrators following that procedure should use the updated link.",
+          "title": "UEFI transition and PowerShell 5.1 status clarified",
+          "detail": "The Windows Server 2025 documentation now says legacy BIOS boot components and installation media will be removed starting with Windows Server 2028, requiring UEFI. It also states that Windows PowerShell 5.1 remains supported until removal; administrators should test scripts, modules, and workflows with PowerShell 7 and plan migration.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-29-windows-server-2025-05"
+        },
+        {
+          "title": "Network Controller deployment link now targets Azure Local software",
+          "detail": "The failover-clustering deployment article now uses an updated link titled “Download Azure Local software” to obtain the Azure Local VHDX image for its optional VM deployment instructions.",
           "product": "Networking",
           "sourceId": "doc-2026-12-29-deploy-network-controller-failover-clustering-03"
         },
         {
-          "title": "AD FS 2.1 and earlier still require ADFSToolbox 1.0.13",
-          "detail": "The warning callout was removed, but the guidance remains explicit: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13 because newer versions are unsupported.",
+          "title": "Storage Replica destination dismount behavior remains explicit",
+          "detail": "Note formatting was removed from the statement that Storage Replica dismounts destination volumes, their drive letters, and mount points. The documented behavior is unchanged.",
+          "product": "Storage",
+          "sourceId": "doc-2026-12-29-server-to-server-storage-replication-04"
+        },
+        {
+          "title": "AD FS 2.1 retains its ADFSToolbox 1.0.13 requirement",
+          "detail": "The warning callout was removed, but the guidance remains: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13 because newer versions are unsupported.",
           "product": "AD FS",
           "sourceId": "doc-2026-12-29-ad-fs-diagnostics-analyzer-02"
         }
@@ -1103,11 +1115,11 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-29T02:41:25.425Z",
+      "generatedAt": "2026-12-29T08:30:31.645Z",
       "usage": {
-        "inputTokens": 1195,
-        "outputTokens": 853,
-        "costUsd": 0.001263
+        "inputTokens": 1343,
+        "outputTokens": 3171,
+        "costUsd": 0.004074
       }
     }
   },
@@ -1159,54 +1171,54 @@
       }
     },
     "2026-12": {
-      "headline": "Windows Server 2016 ESU guidance sets January deadline as targeted Server 2025 hotpatch remediation arrives",
-      "overview": "December’s consequential Windows Server changes centered on lifecycle coverage and servicing. New Windows Server 2016 ESU guidance covers Standard and Datacenter eligibility, activation through Azure VMs, Azure Arc, or Commercial Licensing MAK, and up to three years of security updates. The ESU article gives January 12, 2027 as the support-end date, while a separate 30-day reminder says January 13, 2027. Windows Server 2025 also received targeted hotpatch guidance for devices affected by the October out-of-band update. Windows Admin Center’s release history now lists version 2611 and its Virtualization Mode capabilities. Most other changes were documentation maintenance involving metadata, formatting, links, examples, and screenshots.",
-      "adminImpact": "Plan Windows Server 2016 coverage before the January 2027 cutoff, select an ESU activation route, and validate VM entitlement using event ID 135 in the ClipESU Admin log, the `Entitled` state, and a registry value of `1`. Reconcile the January 12 and January 13 dates against the applicable Microsoft lifecycle notice. For Windows Server 2025, identify hotpatch-enabled systems that installed KB5134137 and assess the out-of-band remediation. If optional SMI-S was manually enabled, follow the separate action-required guidance; systems without SMI-S can continue deploying KB5134633 through the existing process without a restart. Administrators evaluating Windows Admin Center 2611 should review the listed Virtualization Mode and installation changes.",
+      "headline": "Windows Server 2028 UEFI requirement and 2016 ESU guidance lead December",
+      "overview": "December’s most consequential Windows Server changes set two planning priorities: Windows Server 2025 guidance says legacy BIOS boot components and installation media will be removed starting with Windows Server 2028, requiring UEFI, while new Windows Server 2016 ESU guidance documents coverage and activation options before the January 2027 support cutoff. Windows Server 2025 hotpatch notices address a narrowly scoped failure to apply the December security fix, and Windows Admin Center Virtualization Mode guidance drops its preview label while expanding known issues. Most other supplied changes were documentation maintenance, with secure credential-handling examples as a notable exception.",
+      "adminImpact": "Inventory legacy-BIOS systems, installation media, and virtual machines and prepare them for UEFI; test scripts, modules, and workflows with PowerShell 7 while PowerShell 5.1 remains supported until removal. For Windows Server 2016, select an ESU activation route through Azure VMs, Azure Arc, or Commercial Licensing MAK and plan against the January 2027 cutoff. For hotpatch-enabled devices that installed KB5134137, review the out-of-band remediation; devices without manually enabled SMI-S can continue deploying KB5134633 through the existing process without a restart. Review the expanded Virtualization Mode issues and workarounds before onboarding resources. When copying Software Inventory Logging examples, use the new interactive credential prompts rather than embedding secrets in Power作述",
       "keyChanges": [
         {
-          "title": "Windows Server 2016 ESU guidance defines three activation routes before support ends",
-          "detail": "The new guidance covers Windows Server 2016 Standard and Datacenter servers, with ESU activation through Azure VMs, Azure Arc, or a Commercial Licensing MAK. It says ESUs can provide security updates for up to three years and gives January 12, 2027 as the support-end date.",
+          "title": "Windows Server 2025 guidance establishes a UEFI runway for Server 2028",
+          "detail": "The Windows Server 2025 page now states that Windows PowerShell 5.1 remains supported until removal and that legacy BIOS boot components and installation media will be removed starting with Windows Server 2028, requiring UEFI.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-29-windows-server-2025-05"
+        },
+        {
+          "title": "Windows Server 2016 ESU guidance documents coverage and activation paths",
+          "detail": "New guidance covers ESU eligibility and activation for Windows Server 2016 Standard and Datacenter through Azure VMs, Azure Arc, or Commercial Licensing MAK. It says ESUs can provide security updates for up to three years ahead of the January 2027 support end.",
           "product": "Windows Server",
           "sourceId": "doc-2026-12-18-get-windows-server-2016-extended-security-updates-01"
         },
         {
-          "title": "Windows Server 2016 ESU validation now specifies event ID 135 and registry value 1",
-          "detail": "The guidance directs administrators to check event ID 135 in the ClipESU Admin log, confirm that the entitlement state is `Entitled`, and verify that the required registry value equals `1` when validating a VM’s ESU entitlement.",
-          "product": "Windows Server",
-          "sourceId": "doc-2026-12-19-extended-security-updates-windows-server-2016-01"
-        },
-        {
-          "title": "Windows Server 2025 out-of-band hotpatch targets devices that missed December CVE coverage",
-          "detail": "The remediation addresses a limited population of hotpatch-enabled devices that installed October 2026 OOB update KB5134137 and then failed to apply the December hotpatch security fix for CVE-2026-122215.",
+          "title": "An out-of-band hotpatch addresses a Windows Server 2025 servicing failure",
+          "detail": "Microsoft released an OOB hotpatch for a limited number of hotpatch-enabled devices where the December 2026 security fix for CVE-2026-122215 failed to apply after October’s OOB update, KB5134137.",
           "product": "Windows Server",
           "sourceId": "MC1585009"
         },
         {
-          "title": "SMI-S determines special handling for the Windows Server 2025 hotpatch update",
-          "detail": "The notice says systems without the optional SMI-S feature manually enabled should continue deploying December hotpatch KB5134633 through the existing process without a restart. Systems where SMI-S was manually enabled require the special handling described in the notice.",
-          "product": "Windows Server",
-          "sourceId": "MC1584388"
+          "title": "Windows Admin Center Virtualization Mode drops preview labeling and gains issue coverage",
+          "detail": "The known-issues page no longer labels Virtualization Mode as preview and adds issues involving cluster intents, gateway access, CredSSP, NAS permissions, gateway placement, IPv4-only resource discovery, and renamed clusters. Network ATC workaround guidance was also updated.",
+          "product": "Management",
+          "sourceId": "doc-2026-12-19-known-issues-for-windows-admin-center-virtualization-mode-03"
         },
         {
-          "title": "Windows Admin Center 2611 release history lists Virtualization Mode and installer changes",
-          "detail": "The release-history entry now identifies version 2611 as the latest release and lists Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
-          "product": "Windows Admin Center",
-          "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
+          "title": "Software Inventory Logging examples replace embedded secrets with secure prompts",
+          "detail": "The examples now use Get-Credential and Read-Host -AsSecureString instead of plaintext network credentials and certificate passwords, while also replacing sample certificate thumbprints.",
+          "product": "Administration",
+          "sourceId": "doc-2026-12-16-software-inventory-logging-aggregator-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-29T02:41:25.425Z",
+      "generatedAt": "2026-12-29T08:30:31.645Z",
       "usage": {
-        "inputTokens": 6819,
-        "outputTokens": 9095,
-        "costUsd": 0.012278
+        "inputTokens": 6922,
+        "outputTokens": 8538,
+        "costUsd": 0.01163
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-29T02:41:25.425Z",
+  "generatedAt": "2026-12-29T08:30:31.645Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -1273,22 +1285,22 @@
       "costUsd": 0.040663
     },
     "2026-12-29": {
-      "inputTokens": 9418,
-      "outputTokens": 11636,
-      "requests": 3,
-      "costUsd": 0.015847
+      "inputTokens": 19235,
+      "outputTokens": 25605,
+      "requests": 6,
+      "costUsd": 0.034573
     }
   },
   "lastRun": {
-    "inputTokens": 9418,
-    "outputTokens": 11636,
+    "inputTokens": 9817,
+    "outputTokens": 13969,
     "requests": 3,
-    "costUsd": 0.015847
+    "costUsd": 0.018726
   },
   "totalUsage": {
-    "inputTokens": 356437,
-    "outputTokens": 309020,
-    "requests": 76,
-    "costUsd": 0.442111
+    "inputTokens": 366254,
+    "outputTokens": 322989,
+    "requests": 79,
+    "costUsd": 0.460837
   }
 }
