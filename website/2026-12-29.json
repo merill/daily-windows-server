@@ -1,0 +1,166 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "WindowsServerDocs/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "changes": 5,
+      "patch": "diff --git a/WindowsServerDocs/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS.md b/WindowsServerDocs/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS.md\nindex 9b60193..574842d 100644\n--- a/WindowsServerDocs/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS.md\n+++ b/WindowsServerDocs/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS.md\n@@ -57,8 +57,9 @@ To enable the new web theme use the following procedure:\n 3. Set the new theme as the active theme using PowerShell: `Set-AdfsWebConfig -ActiveThemeName custom`![PowerShell](media/azure-ux-web-theme-in-ad-fs/two.png)\r\n 4. Test the sign-in by going to https://&lt;AD FS name.domain&gt;/adfs/ls/idpinitiatedsignon.htm ![Sign-on](media/azure-ux-web-theme-in-ad-fs/three.png)\r\n \r\n-> \r\n-> ![NOTE] You need to ensure that idpinitiatedsignon has been enabled. It is not enabled by default. To enable idpinitiatedsignon use the following PowerShell command: `Set-AdfsProperties –EnableIdpInitiatedSignonPage $True`\r\n+Note\r\n+\r\n+You need to ensure that idpinitiatedsignon has been enabled. It is not enabled by default. To enable idpinitiatedsignon use the following PowerShell command: `Set-AdfsProperties –EnableIdpInitiatedSignonPage $True`\r\n \r\n ## Image Recommendations\r\n \r\n",
+      "baseCommitSha": "733510fec2c31412959b8e7a84071951bb82a978",
+      "commitSha": "157151e6cf2198f85fe205f8576d324fcb7013a0",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-28 23:11:10 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS",
+      "eventId": "windows-server-docs:157151e6cf2198f85fe205f8576d324fcb7013a0:modified:WindowsServerDocs/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS.md",
+      "firstSeenAt": "2026-12-29T02:41:15.123Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "AD FS sign-on guidance formatting updated",
+        "summary": "The documentation removed the NOTE formatting from the instruction to enable the AD FS idpinitiatedsignon page; the command and guidance remain unchanged.",
+        "adminImpact": "No administrative action is required based on this documentation change.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "WindowsServerDocs/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "patch": "diff --git a/WindowsServerDocs/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer.md b/WindowsServerDocs/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer.md\nindex 0fd386c..afbe7fc 100644\n--- a/WindowsServerDocs/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer.md\n+++ b/WindowsServerDocs/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer.md\n@@ -52,7 +52,9 @@ Go to the Diagnostic Analyzer under [AD FS Offline tools](../operations/offline-\n \r\n To run the [Diagnostics Analyzer](/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer), you must install the ADFSToolbox PowerShell module. If the AD FS server has connectivity to the internet, you can install the ADFSToolbox module directly from the PowerShell gallery. If there's no connectivity to the internet, you can manually install it.\r\n \r\n-[!WARNING] If you're using AD FS 2.1 or lower, you must install version 1.0.13 of ADFSToolbox. ADFSToolbox no longer supports AD FS 2.1 or lower on the latest versions.\r\n+Warning\r\n+\r\n+If you're using AD FS 2.1 or lower, you must install version 1.0.13 of ADFSToolbox. ADFSToolbox no longer supports AD FS 2.1 or lower on the latest versions.\r\n \r\n ![AD FS diagnostics analyzer - setup](media/ad-fs-diagonostics-analyzer/step1_v2.png)\r\n \r\n",
+      "baseCommitSha": "733510fec2c31412959b8e7a84071951bb82a978",
+      "commitSha": "157151e6cf2198f85fe205f8576d324fcb7013a0",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-28 23:11:10 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer",
+      "eventId": "windows-server-docs:157151e6cf2198f85fe205f8576d324fcb7013a0:modified:WindowsServerDocs/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer.md",
+      "firstSeenAt": "2026-12-29T02:41:15.132Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "AD FS diagnostics warning formatting updated",
+        "summary": "The warning callout was removed. The guidance remains unchanged: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13, as newer versions are unsupported.",
+        "adminImpact": "Administrators should continue using ADFSToolbox 1.0.13 with AD FS 2.1 or lower.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "WindowsServerDocs/networking/sdn/deploy/deploy-network-controller-failover-clustering.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/WindowsServerDocs/networking/sdn/deploy/deploy-network-controller-failover-clustering.md b/WindowsServerDocs/networking/sdn/deploy/deploy-network-controller-failover-clustering.md\nindex 79d535f..35ac579 100644\n--- a/WindowsServerDocs/networking/sdn/deploy/deploy-network-controller-failover-clustering.md\n+++ b/WindowsServerDocs/networking/sdn/deploy/deploy-network-controller-failover-clustering.md\n@@ -52,7 +52,7 @@ Before you can deploy Network Controller with Failover Clustering, you must comp\n ::: zone pivot=\"azure-local\"\r\n \r\n - You have a failover cluster with at least two nodes running Azure Local 2311.2 or later.\r\n-- (Optional) If you intend to deploy the Software Load Balancer and Gateway Services as VMs using Failover Cluster, download the Azure Local VHDX image for use later in this article. To learn more about downloading the VHDX, see [/azure/azure-local/deploy/download-23h2-software](Download Azure Local software).\r\n+- (Optional) If you intend to deploy the Software Load Balancer and Gateway Services as VMs using Failover Cluster, download the Azure Local VHDX image for use later in this article. To learn more about downloading the VHDX, see [Download Azure Local software](/en-us/azure/azure-local/deploy/download-23h2-software).\r\n \r\n ::: zone-end\r\n \r\n",
+      "baseCommitSha": "733510fec2c31412959b8e7a84071951bb82a978",
+      "commitSha": "157151e6cf2198f85fe205f8576d324fcb7013a0",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-28 23:11:10 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/networking/sdn/deploy/deploy-network-controller-failover-clustering.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/networking/sdn/deploy/deploy-network-controller-failover-clustering",
+      "eventId": "windows-server-docs:157151e6cf2198f85fe205f8576d324fcb7013a0:modified:WindowsServerDocs/networking/sdn/deploy/deploy-network-controller-failover-clustering.md",
+      "firstSeenAt": "2026-12-29T02:41:15.143Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Updated Azure Local VHDX download link",
+        "summary": "The deployment article now uses an updated link titled “Download Azure Local software” for obtaining the Azure Local VHDX image.",
+        "adminImpact": "Administrators following the optional VM deployment instructions can use the updated link to download the image.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "WindowsServerDocs/storage/storage-replica/server-to-server-storage-replication.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "patch": "diff --git a/WindowsServerDocs/storage/storage-replica/server-to-server-storage-replication.md b/WindowsServerDocs/storage/storage-replica/server-to-server-storage-replication.md\nindex 0a67e5a..c45378f 100644\n--- a/WindowsServerDocs/storage/storage-replica/server-to-server-storage-replication.md\n+++ b/WindowsServerDocs/storage/storage-replica/server-to-server-storage-replication.md\n@@ -296,11 +296,11 @@ Next, configure server-to-server replication by using Windows PowerShell. You mu\n         ProviderName : Microsoft-Windows-StorageReplica\r\n         Id           : 1215\r\n         Message      : Block copy completed for replica.\r\n-        \r\n-        > [!NOTE]\r\n-        > By design, Storage Replica dismounts the destination volumes and their drive letters or mount points.\r\n-        \r\n         ```\r\n+\r\n+        Note\r\n+\r\n+        By design, Storage Replica dismounts the destination volumes and their drive letters or mount points.\r\n     3. Alternatively, the destination server group for the replica always states the number of byte remaining to copy. You can use PowerShell to query the information.\r\n \r\n         For example:\r\n",
+      "baseCommitSha": "733510fec2c31412959b8e7a84071951bb82a978",
+      "commitSha": "157151e6cf2198f85fe205f8576d324fcb7013a0",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-28 23:11:10 +0000",
+      "githubUrl": "https://github.com/merill/windows-server-docs-mirror/blob/main/WindowsServerDocs/storage/storage-replica/server-to-server-storage-replication.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication",
+      "eventId": "windows-server-docs:157151e6cf2198f85fe205f8576d324fcb7013a0:modified:WindowsServerDocs/storage/storage-replica/server-to-server-storage-replication.md",
+      "firstSeenAt": "2026-12-29T02:41:15.151Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Storage Replica destination-volume behavior is now standard text",
+        "summary": "The note formatting was removed from the statement that Storage Replica dismounts destination volumes, drive letters, and mount points. The documented behavior is unchanged.",
+        "adminImpact": "Administrators should account for destination volumes and their drive letters or mount points being dismounted. No action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 4,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 4 updated, and 0 removed Windows Server documentation files across 3 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "AD FS",
+        "summary": "The documentation removed the NOTE formatting from the instruction to enable the AD FS idpinitiatedsignon page; the command and guidance remain unchanged. The warning callout was removed. The guidance remains unchanged: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13, as newer versions are unsupported.",
+        "sourceFiles": [
+          "WindowsServerDocs/identity/ad-fs/operations/Azure-UX-Web-Theme-in-AD-FS.md",
+          "WindowsServerDocs/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Networking",
+        "summary": "The deployment article now uses an updated link titled “Download Azure Local software” for obtaining the Azure Local VHDX image.",
+        "sourceFiles": [
+          "WindowsServerDocs/networking/sdn/deploy/deploy-network-controller-failover-clustering.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Storage and file services",
+        "summary": "The note formatting was removed from the statement that Storage Replica dismounts destination volumes, drive letters, and mount points. The documented behavior is unchanged.",
+        "sourceFiles": [
+          "WindowsServerDocs/storage/storage-replica/server-to-server-storage-replication.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "AD FS",
+        "detail": "The documentation removed the NOTE formatting from the instruction to enable the AD FS idpinitiatedsignon page; the command and guidance remain unchanged. The warning callout was removed. The guidance remains unchanged: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13, as newer versions are unsupported."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Networking",
+        "detail": "The deployment article now uses an updated link titled “Download Azure Local software” for obtaining the Azure Local VHDX image."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Storage and file services",
+        "detail": "The note formatting was removed from the statement that Storage Replica dismounts destination volumes, drive letters, and mount points. The documented behavior is unchanged."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

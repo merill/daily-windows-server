@@ -725,6 +725,46 @@
         "outputTokens": 1562,
         "costUsd": 0.002172
       }
+    },
+    "2026-12-29": {
+      "headline": "Azure Local deployment updates its VHDX download link while AD FS tooling guidance remains",
+      "overview": "This was a low-impact documentation pass. The concrete administrator-facing change is in the Network Controller failover-clustering article, where optional VM deployment instructions now use the “Download Azure Local software” link for obtaining the Azure Local VHDX image. Other edits remove warning or note formatting while preserving the documented Storage Replica behavior, AD FS tooling requirement, and idpinitiatedsignon procedure.",
+      "adminImpact": "Administrators following the optional Network Controller VM deployment instructions should use the updated Azure Local software link. Continue using ADFSToolbox 1.0.13 with AD FS 2.1 or lower, and account for Storage Replica destination volumes, drive letters, and mount points being dismounted. The formatting changes require no action.",
+      "keyChanges": [
+        {
+          "title": "Network Controller deployment points to a revised Azure Local download link",
+          "detail": "The optional VM deployment instructions now use the link titled “Download Azure Local software” to obtain the Azure Local VHDX image.",
+          "product": "Networking",
+          "sourceId": "doc-2026-12-29-deploy-network-controller-failover-clustering-03"
+        },
+        {
+          "title": "AD FS 2.1 retains its ADFSToolbox 1.0.13 requirement",
+          "detail": "The warning callout was removed, but the guidance remains: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13 because newer versions are unsupported.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-29-ad-fs-diagnostics-analyzer-02"
+        },
+        {
+          "title": "Storage Replica guidance states destination dismount behavior directly",
+          "detail": "Note formatting was removed from the statement that Storage Replica dismounts destination volumes, their drive letters, and mount points; the documented behavior is unchanged.",
+          "product": "Storage",
+          "sourceId": "doc-2026-12-29-server-to-server-storage-replication-04"
+        },
+        {
+          "title": "AD FS sign-in page instructions lose NOTE formatting",
+          "detail": "The NOTE formatting was removed from the instruction to enable the AD FS idpinitiatedsignon page. The command and accompanying guidance remain unchanged.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-29-azure-ux-web-theme-in-ad-fs-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-29T02:41:25.425Z",
+      "usage": {
+        "inputTokens": 1404,
+        "outputTokens": 1688,
+        "costUsd": 0.002306
+      }
     }
   },
   "weeks": {
@@ -1041,6 +1081,34 @@
         "outputTokens": 1484,
         "costUsd": 0.002036
       }
+    },
+    "2026-12-28": {
+      "headline": "Network Controller deployment points to Azure Local software; AD FS keeps 1.0.13 requirement",
+      "overview": "This was a quiet documentation week. The meaningful administrator-facing update is a new Azure Local software download link in Network Controller failover-clustering instructions. AD FS guidance still requires ADFSToolbox 1.0.13 for AD FS 2.1 or lower, while other edits mainly removed callout formatting without changing documented behavior.",
+      "adminImpact": "Use the updated Azure Local software link when following the optional Network Controller VM deployment procedure. Continue using ADFSToolbox 1.0.13 with AD FS 2.1 or lower; newer versions remain unsupported. No action is indicated for the formatting-only edits.",
+      "keyChanges": [
+        {
+          "title": "Network Controller deployment uses an updated Azure Local download link",
+          "detail": "The optional VM deployment instructions now link to “Download Azure Local software” to obtain the Azure Local VHDX image. Administrators following that procedure should use the updated link.",
+          "product": "Networking",
+          "sourceId": "doc-2026-12-29-deploy-network-controller-failover-clustering-03"
+        },
+        {
+          "title": "AD FS 2.1 and earlier still require ADFSToolbox 1.0.13",
+          "detail": "The warning callout was removed, but the guidance remains explicit: AD FS 2.1 or lower requires ADFSToolbox version 1.0.13 because newer versions are unsupported.",
+          "product": "AD FS",
+          "sourceId": "doc-2026-12-29-ad-fs-diagnostics-analyzer-02"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-29T02:41:25.425Z",
+      "usage": {
+        "inputTokens": 1195,
+        "outputTokens": 853,
+        "costUsd": 0.001263
+      }
     }
   },
   "months": {
@@ -1091,89 +1159,59 @@
       }
     },
     "2026-12": {
-      "headline": "Three ESU activation routes shape Windows Server 2016 post-support planning",
-      "overview": "December’s main administrator story was the Windows Server 2016 servicing transition: new ESU guidance documents activation through Azure VMs, Azure Arc, or Commercial Licensing MAK, with coverage available for up to three years. Windows Server 2025 received targeted out-of-band hotpatch remediation, while Windows Admin Center Virtualization Mode guidance dropped the preview label and added deployment caveats. The supplied lifecycle notices use different dates—the ESU page says January 12, 2027, while the 30-day reminder says January 13, 2027 and identifies the January security update as the last under extended support. Outside these items, most changes were documentation maintenance, examples, accessibility, links, or metadata; one notable procedure change records the Hotpatch Azure Edition value as 0x2000 instead of 0x1000.",
-      "adminImpact": "Inventory Windows Server 2016 systems and select an ESU activation route, then resolve the January 12/13 date difference in servicing and compliance schedules. Validate ESU entitlement using event ID 135 in the ClipESU Admin log, the `Entitled` state, and a registry value of `1`. For Windows Server 2025, identify hotpatch-enabled devices that installed KB5134137 and assess the out-of-band remediation. Devices without manually enabled SMI-S can continue deploying KB5134633 through the existing process without a restart; manually enabled SMI-S systems require the special handling described in the notice. Before using Windows Admin Center Virtualization Mode, review the added gateway, networking, cluster, and credential issues. Review local copies of the Hotpatch Azure Edition procedure and ‎",
+      "headline": "Windows Server 2016 ESU guidance sets January deadline as targeted Server 2025 hotpatch remediation arrives",
+      "overview": "December’s consequential Windows Server changes centered on lifecycle coverage and servicing. New Windows Server 2016 ESU guidance covers Standard and Datacenter eligibility, activation through Azure VMs, Azure Arc, or Commercial Licensing MAK, and up to three years of security updates. The ESU article gives January 12, 2027 as the support-end date, while a separate 30-day reminder says January 13, 2027. Windows Server 2025 also received targeted hotpatch guidance for devices affected by the October out-of-band update. Windows Admin Center’s release history now lists version 2611 and its Virtualization Mode capabilities. Most other changes were documentation maintenance involving metadata, formatting, links, examples, and screenshots.",
+      "adminImpact": "Plan Windows Server 2016 coverage before the January 2027 cutoff, select an ESU activation route, and validate VM entitlement using event ID 135 in the ClipESU Admin log, the `Entitled` state, and a registry value of `1`. Reconcile the January 12 and January 13 dates against the applicable Microsoft lifecycle notice. For Windows Server 2025, identify hotpatch-enabled systems that installed KB5134137 and assess the out-of-band remediation. If optional SMI-S was manually enabled, follow the separate action-required guidance; systems without SMI-S can continue deploying KB5134633 through the existing process without a restart. Administrators evaluating Windows Admin Center 2611 should review the listed Virtualization Mode and installation changes.",
       "keyChanges": [
         {
-          "title": "New guidance maps Server 2016 ESU eligibility and activation",
-          "detail": "The new guidance covers Windows Server 2016 Standard and Datacenter eligibility and activation through Azure VMs, Azure Arc, or Commercial Licensing MAK. It states that support ends January 12, 2027, and that ESUs can provide security updates for up to three years.",
-          "product": "Windows Server 2016 Extended Security Updates",
+          "title": "Windows Server 2016 ESU guidance defines three activation routes before support ends",
+          "detail": "The new guidance covers Windows Server 2016 Standard and Datacenter servers, with ESU activation through Azure VMs, Azure Arc, or a Commercial Licensing MAK. It says ESUs can provide security updates for up to three years and gives January 12, 2027 as the support-end date.",
+          "product": "Windows Server",
           "sourceId": "doc-2026-12-18-get-windows-server-2016-extended-security-updates-01"
         },
         {
-          "title": "Support reminder names January 13 as the extended-support endpoint",
-          "detail": "The 30-day notice says all Windows Server 2016 editions reach the end of extended support on January 13, 2027. It also says the January 2027 Windows security update will be the last update provided during extended support.",
-          "product": "Windows Server 2016",
-          "sourceId": "MC1588463"
+          "title": "Windows Server 2016 ESU validation now specifies event ID 135 and registry value 1",
+          "detail": "The guidance directs administrators to check event ID 135 in the ClipESU Admin log, confirm that the entitlement state is `Entitled`, and verify that the required registry value equals `1` when validating a VM’s ESU entitlement.",
+          "product": "Windows Server",
+          "sourceId": "doc-2026-12-19-extended-security-updates-windows-server-2016-01"
         },
         {
-          "title": "Out-of-band hotpatch targets Server 2025 devices that missed remediation",
-          "detail": "The update addresses a limited set of hotpatch-enabled devices where the December security fix for CVE-2026-122215 failed to apply after installation of the October 2026 out-of-band update, KB5134137.",
-          "product": "Windows Server 2025 Hotpatch",
+          "title": "Windows Server 2025 out-of-band hotpatch targets devices that missed December CVE coverage",
+          "detail": "The remediation addresses a limited population of hotpatch-enabled devices that installed October 2026 OOB update KB5134137 and then failed to apply the December hotpatch security fix for CVE-2026-122215.",
+          "product": "Windows Server",
           "sourceId": "MC1585009"
         },
         {
-          "title": "Virtualization Mode guidance drops preview wording and adds caveats",
-          "detail": "The known-issues page no longer labels Virtualization Mode as preview and adds issues involving cluster intents, gateway access and placement, CredSSP, NAS permissions, IPv4-only resource discovery, and renamed clusters. Network ATC workaround guidance was also updated.",
-          "product": "Windows Admin Center Virtualization Mode",
-          "sourceId": "doc-2026-12-19-known-issues-for-windows-admin-center-virtualization-mode-03"
+          "title": "SMI-S determines special handling for the Windows Server 2025 hotpatch update",
+          "detail": "The notice says systems without the optional SMI-S feature manually enabled should continue deploying December hotpatch KB5134633 through the existing process without a restart. Systems where SMI-S was manually enabled require the special handling described in the notice.",
+          "product": "Windows Server",
+          "sourceId": "MC1584388"
         },
         {
-          "title": "Hotpatch Azure Edition instructions change the documented value to 0x2000",
-          "detail": "The Enable Hotpatch Azure Edition article changes its documented Value from `0x1000` to `0x2000`, alongside an updated date and revised ontology references.",
-          "product": "Windows Server Hotpatch Azure Edition",
-          "sourceId": "doc-2026-12-04-enable-hotpatch-azure-edition-07"
+          "title": "Windows Admin Center 2611 release history lists Virtualization Mode and installer changes",
+          "detail": "The release-history entry now identifies version 2611 as the latest release and lists Virtualization Mode, a redesigned Azure registration experience, a combined installer with mode selection, security improvements, and bug fixes.",
+          "product": "Windows Admin Center",
+          "sourceId": "doc-2026-12-16-windows-admin-center-release-history-22"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-22T02:30:23.428Z",
+      "generatedAt": "2026-12-29T02:41:25.425Z",
       "usage": {
-        "inputTokens": 6689,
-        "outputTokens": 16150,
-        "costUsd": 0.020718
+        "inputTokens": 6819,
+        "outputTokens": 9095,
+        "costUsd": 0.012278
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-22T02:30:23.428Z",
+  "generatedAt": "2026-12-29T02:41:25.425Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-17": {
-      "inputTokens": 13739,
-      "outputTokens": 10869,
-      "requests": 3,
-      "costUsd": 0.015791
-    },
-    "2026-11-18": {
-      "inputTokens": 14610,
-      "outputTokens": 15075,
-      "requests": 3,
-      "costUsd": 0.021012
-    },
-    "2026-11-19": {
-      "inputTokens": 15036,
-      "outputTokens": 16780,
-      "requests": 3,
-      "costUsd": 0.023143
-    },
-    "2026-11-20": {
-      "inputTokens": 34480,
-      "outputTokens": 34971,
-      "requests": 6,
-      "costUsd": 0.048861
-    },
-    "2026-11-21": {
-      "inputTokens": 16042,
-      "outputTokens": 15256,
-      "requests": 3,
-      "costUsd": 0.021516
-    },
     "2026-11-25": {
       "inputTokens": 17765,
       "outputTokens": 12838,
@@ -1233,18 +1271,24 @@
       "outputTokens": 31196,
       "requests": 4,
       "costUsd": 0.040663
+    },
+    "2026-12-29": {
+      "inputTokens": 9418,
+      "outputTokens": 11636,
+      "requests": 3,
+      "costUsd": 0.015847
     }
   },
   "lastRun": {
-    "inputTokens": 16141,
-    "outputTokens": 31196,
-    "requests": 4,
-    "costUsd": 0.040663
+    "inputTokens": 9418,
+    "outputTokens": 11636,
+    "requests": 3,
+    "costUsd": 0.015847
   },
   "totalUsage": {
-    "inputTokens": 347019,
-    "outputTokens": 297384,
-    "requests": 73,
-    "costUsd": 0.426264
+    "inputTokens": 356437,
+    "outputTokens": 309020,
+    "requests": 76,
+    "costUsd": 0.442111
   }
 }
